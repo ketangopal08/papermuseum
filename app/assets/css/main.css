@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b1a17;
+  --color-muted: #5e5a52;
+  --color-body: #4a463f;
+  --color-line: #eceae4;
+  --color-field: #d6d2c9;
+  --color-paper: #ebe8e1;
+  --color-soft: #f7f6f2;
+  --color-bottle: #11603a;
+  --color-bottle-dark: #0b4a2b;
+  --color-bottle-light: #4e9466;
+  --color-bottle-mid: #1f8150;
+  --color-cream: #f6eccb;
+  --color-mint: #dce9df;
+  --color-night: #161615;
+  --color-ash: #ada9a1;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: #f5f3ee;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Fraunces in its soft, rounded form, to match the Paper Museum logo. */
+.font-display {
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.blob {
+  position: absolute;
+  pointer-events: none;
+}
+
+.placeholder-stripes {
+  background: repeating-linear-gradient(135deg, #eceae4 0 10px, #f5f4f0 10px 20px);
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] > summary .chev {
+  transform: rotate(180deg);
+}
