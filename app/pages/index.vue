@@ -5,8 +5,6 @@ const site = useSite()
 const { data: product } = await useFetch<Product>(`/api/products/${site.featuredHandle}`)
 
 const variants = computed(() => product.value?.variants ?? [])
-const front = computed(() => variants.value[0]?.image ?? null)
-const back = computed(() => variants.value[1]?.image ?? null)
 const productHref = computed(() => `/products/${product.value?.handle ?? site.featuredHandle}`)
 const countWord = computed(() => (['one', 'two', 'three', 'four', 'five'][variants.value.length - 1] ?? variants.value.length))
 
@@ -54,46 +52,38 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
 
 <template>
   <div>
-    <!-- Hero -->
-    <section
-      class="relative grid min-h-[640px] grid-cols-1 items-center gap-12 overflow-hidden bg-bottle px-5 py-16 text-white sm:px-8 md:grid-cols-2 md:px-[max(32px,calc((100%-1216px)/2))] md:py-[72px]"
-    >
-      <div aria-hidden="true" class="blob -top-[140px] -left-[120px] h-[360px] w-[420px] -rotate-[18deg] rounded-[62%_38%_55%_45%/48%_60%_40%_52%] bg-bottle-dark" />
-      <div aria-hidden="true" class="blob -top-20 -left-[60px] h-[200px] w-[220px] rounded-[55%_45%_60%_40%/50%_58%_42%_50%] bg-bottle-light" />
-      <div aria-hidden="true" class="blob -right-[140px] -bottom-[160px] h-[420px] w-[520px] rotate-[22deg] rounded-[40%_60%_45%_55%/55%_42%_58%_45%] bg-bottle-dark" />
-      <div aria-hidden="true" class="blob -right-10 -bottom-[90px] h-[220px] w-[260px] rounded-[58%_42%_50%_50%/45%_55%_45%_55%] bg-bottle-mid" />
+    <!-- Hero: 60% story, 40% photo -->
+    <section class="grid grid-cols-1 bg-bottle text-white md:min-h-[640px] md:grid-cols-[3fr_2fr]">
+      <div
+        class="relative flex items-center overflow-hidden px-5 py-16 sm:px-8 md:py-[72px] md:pr-10 md:pl-[max(32px,calc((100vw-1216px)/2))]"
+      >
+        <div aria-hidden="true" class="blob -top-[140px] -left-[120px] h-[360px] w-[420px] -rotate-[18deg] rounded-[62%_38%_55%_45%/48%_60%_40%_52%] bg-bottle-dark" />
+        <div aria-hidden="true" class="blob -top-20 -left-[60px] h-[200px] w-[220px] rounded-[55%_45%_60%_40%/50%_58%_42%_50%] bg-bottle-light" />
+        <div aria-hidden="true" class="blob -right-[160px] -bottom-[180px] h-[380px] w-[460px] rotate-[22deg] rounded-[40%_60%_45%_55%/55%_42%_58%_45%] bg-bottle-dark" />
 
-      <div class="relative flex flex-col gap-7">
-        <div class="eyebrow">Exhibit No. {{ product?.exhibitNumber ?? '01' }} — {{ product?.title ?? 'Rupee Ritual' }}</div>
-        <h1 class="font-display text-[clamp(50px,6vw,86px)] leading-none font-bold tracking-[-0.025em]">
-          Paper objects for <em class="font-medium">everyday</em> rituals
-        </h1>
-        <p class="max-w-[460px] text-base text-mint">
-          Rupee Ritual is our money diary, in {{ countWord }} colours. A calm place to track what you earn, spend and save, made to be kept for years.
-        </p>
-        <div>
-          <NuxtLink :to="productHref" class="inline-flex h-[52px] items-center gap-2 rounded-full bg-cream px-7 text-sm font-semibold text-bottle-dark">
-            Shop Rupee Ritual <IconArrowUpRight />
-          </NuxtLink>
+        <div class="relative flex flex-col gap-7">
+          <div class="eyebrow">Exhibit No. {{ product?.exhibitNumber ?? '01' }} — {{ product?.title ?? 'Rupee Ritual' }}</div>
+          <h1 class="max-w-[720px] text-[clamp(48px,5.6vw,84px)] leading-[1.05] font-semibold tracking-[-0.02em]">
+            Diaries for <em class="font-hand text-[1.2em] leading-[0.8] font-semibold not-italic text-cream">everyday</em> rituals
+          </h1>
+          <p class="max-w-[480px] text-base text-mint">
+            Rupee Ritual is our money diary, in {{ countWord }} colours. A calm place to track what you earn, spend and save, made to be kept for years.
+          </p>
+          <div>
+            <NuxtLink :to="productHref" class="inline-flex h-[52px] items-center gap-2 rounded-full bg-cream px-7 text-sm font-semibold text-bottle-dark">
+              Shop Rupee Ritual <IconArrowUpRight />
+            </NuxtLink>
+          </div>
         </div>
       </div>
 
-      <div class="relative h-[420px] md:h-[520px]">
+      <div class="relative h-[440px] md:h-auto">
         <img
-          v-if="back"
-          :src="back.url"
-          :alt="back.altText ?? ''"
-          :width="back.width"
-          :height="back.height"
-          class="absolute top-3.5 left-1/2 ml-[-40px] w-[240px] rotate-[8deg] rounded-[2px_6px_6px_2px] shadow-[0_30px_50px_-20px_rgba(0,0,0,.55)] md:ml-[-60px] md:w-[300px]"
-        />
-        <img
-          v-if="front"
-          :src="front.url"
-          :alt="front.altText ?? ''"
-          :width="front.width"
-          :height="front.height"
-          class="absolute top-10 left-1/2 ml-[-170px] w-[260px] -rotate-[4deg] rounded-[2px_6px_6px_2px] shadow-[0_40px_70px_-22px_rgba(0,0,0,.75)] md:ml-[-210px] md:w-[320px]"
+          src="/images/hero-notebooks-spread.jpg"
+          alt="Colourful notebooks in green, orange, cream and teal scattered on a soft yellow surface"
+          width="736"
+          height="920"
+          class="absolute inset-0 h-full w-full object-cover"
         />
       </div>
     </section>
@@ -118,7 +108,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
       <div class="flex flex-col justify-center gap-5 md:py-6">
         <span class="w-fit rounded-full bg-[#e6e3dc] px-2.5 py-1 text-[10px] font-medium tracking-[0.08em] uppercase">New</span>
         <div>
-          <h2 class="text-[clamp(28px,3vw,34px)] leading-tight font-medium tracking-[-0.02em]">{{ product.title }}</h2>
+          <h2 class="text-[clamp(30px,3.2vw,38px)] leading-tight font-semibold"><NuxtLink :to="{ path: productHref, query: { colour: current.colour } }" class="hover:underline">{{ product.title }}</NuxtLink></h2>
           <div class="mt-2 flex flex-wrap items-center gap-3">
             <span class="text-lg font-medium">{{ formatMoney(current.price) }}</span>
             <span class="rounded-full bg-bottle-dark px-2.5 py-1 text-[11px] font-medium text-white">
@@ -159,13 +149,12 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
             <IconBag class="h-[18px] w-[18px]" />
             {{ busy ? 'Please wait…' : current.availableForSale ? 'Add to cart' : 'Coming soon' }}
           </button>
-          <NuxtLink
-            :to="{ path: productHref, query: { colour: current.colour } }"
-            aria-label="View product details"
-            class="inline-flex h-12 w-12 items-center justify-center rounded-md border border-field bg-white transition hover:border-ink"
-          >
-            <IconArrowUpRight />
-          </NuxtLink>
+          <HeartButton
+            :handle="product.handle"
+            :variant-id="current.id"
+            :label="`${product.title}, ${current.colour}`"
+            class="h-12 w-12 rounded-md border border-field bg-white hover:border-ink"
+          />
         </div>
         <p v-if="addError" role="alert" class="text-sm text-[#a3341f]">{{ addError }}</p>
 
@@ -189,7 +178,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
     <section id="new" class="mx-auto max-w-[1280px] px-5 pt-24 sm:px-8">
       <span class="inline-block rounded-full bg-[#e6e3dc] px-3 py-1 text-[11px] font-medium">Best Sellers</span>
       <div class="mt-3 mb-8 flex items-end justify-between gap-4">
-        <h2 class="text-[clamp(26px,3vw,32px)] font-medium tracking-[-0.02em]">/ Top Picks For You</h2>
+        <h2 class="text-[clamp(28px,3.2vw,36px)] font-semibold">/ Top Picks <em class="font-normal">For You</em></h2>
         <div class="flex gap-2">
           <button
             type="button"
@@ -226,6 +215,13 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
               v-if="!v.availableForSale"
               class="absolute top-0 left-4 rounded-b-md bg-ink px-2 py-0.5 text-[10px] font-medium text-white"
             >Coming soon</span>
+            <HeartButton
+              v-if="product"
+              :handle="product.handle"
+              :variant-id="v.id"
+              :label="`${product.title}, ${v.colour}`"
+              class="absolute top-3 right-3 h-8 w-8 rounded-full bg-white/70 [&_svg]:h-4 [&_svg]:w-4"
+            />
             <DiaryCover :image="v.image" :alt="`${product?.title} — ${v.colour}`" class="w-[40%] transition duration-300 group-hover:-translate-y-1" />
           </div>
           <div>
@@ -248,24 +244,20 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
 
     <!-- Banner -->
     <section class="mx-auto max-w-[1280px] px-5 pt-24 sm:px-8">
-      <div class="banner relative grid grid-cols-1 items-center gap-10 overflow-hidden rounded-md px-8 py-14 text-white md:grid-cols-[1.2fr_1fr] md:px-14 md:py-16">
+      <div class="banner relative overflow-hidden rounded-md px-8 py-14 text-ink md:px-14 md:py-20">
         <div class="relative flex flex-col items-start gap-5">
-          <div class="text-[11px] font-medium tracking-[0.22em] text-white/80 uppercase">Start small</div>
-          <h2 class="text-[clamp(36px,4.4vw,52px)] leading-[1.08] font-medium tracking-[-0.02em]">
+          <div class="font-hand text-[26px] leading-none text-muted">Start small…</div>
+          <h2 class="text-[clamp(36px,4.4vw,54px)] leading-[1.08] font-semibold">
             Begin Your First<br />Money Ritual
           </h2>
-          <p class="max-w-[400px] text-[15px] text-white/85">One diary, one month, one honest look at your money.</p>
+          <p class="max-w-[400px] text-[15px] text-muted">One diary, one month, one honest look at your money.</p>
           <NuxtLink
             :to="productHref"
-            class="mt-2 inline-flex h-11 items-center gap-2.5 rounded-full bg-white px-6 text-[13px] font-medium text-ink transition hover:bg-cream"
+            class="mt-2 inline-flex h-11 items-center gap-2.5 rounded-full bg-ink px-6 text-[13px] font-medium text-white transition hover:bg-black"
           >
             Shop Rupee Ritual
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </NuxtLink>
-        </div>
-        <div aria-hidden="true" class="relative h-[280px] md:h-[320px]">
-          <img v-if="back" :src="back.url" alt="" class="absolute top-[30px] left-1/2 ml-[-180px] w-[190px] -rotate-[9deg] rounded-[2px_6px_6px_2px] shadow-[0_24px_40px_-18px_rgba(0,0,0,.6)]" />
-          <img v-if="front" :src="front.url" alt="" class="absolute top-4 left-1/2 ml-[-10px] w-[200px] rotate-[6deg] rounded-[2px_6px_6px_2px] shadow-[0_30px_50px_-18px_rgba(0,0,0,.7)]" />
         </div>
       </div>
     </section>
@@ -273,14 +265,11 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
 </template>
 
 <style scoped>
-/* Soft, out-of-focus greens with a dark wash on the left for the text. */
+/* Photo banner: the desk photo, softly faded into the page on the left so the text reads. */
 .banner {
   background:
-    linear-gradient(90deg, rgba(12, 30, 20, 0.92) 0%, rgba(12, 30, 20, 0.7) 45%, rgba(12, 30, 20, 0.15) 100%),
-    radial-gradient(60% 80% at 20% 70%, #4e7a4a 0%, transparent 70%),
-    radial-gradient(50% 70% at 75% 30%, #6d8f5a 0%, transparent 70%),
-    radial-gradient(70% 90% at 90% 90%, #2f4a2c 0%, transparent 70%),
-    #3b5a36;
+    linear-gradient(90deg, #f5f3ee 0%, #f5f3ee 30%, rgba(245, 243, 238, 0.85) 45%, rgba(245, 243, 238, 0.2) 65%, rgba(245, 243, 238, 0) 80%),
+    url('/images/habit-tracker.jpg') right 62% / cover no-repeat;
 }
 
 .no-scrollbar {

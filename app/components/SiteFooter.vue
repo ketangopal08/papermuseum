@@ -6,11 +6,11 @@ const shopHref = computed(() => `/products/${site.featuredHandle}`)
 </script>
 
 <template>
-  <footer class="mt-24 border-t border-line">
+  <footer class="mt-24 border-t border-[#e2dfd8] bg-[#ebe9e4]">
     <div class="mx-auto grid max-w-[1280px] grid-cols-2 gap-10 px-5 pt-14 pb-10 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1.5fr]">
       <div class="col-span-2 flex flex-col gap-4 md:col-span-1">
         <SiteLogo size="lg" />
-        <p class="text-[13px] text-ink">Paper objects for everyday rituals.</p>
+        <p class="font-hand text-[22px] leading-tight text-ink">Diaries for everyday rituals.</p>
         <div class="flex gap-1">
           <a :href="site.instagramUrl" target="_blank" rel="noreferrer" aria-label="Instagram" class="inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-black/5">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></svg>

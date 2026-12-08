@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const site = useSite()
 const { count } = useCart()
+const { count: savedCount } = useWishlist()
 
 const links = computed(() => [
   { label: 'Home', to: '/' },
@@ -13,7 +14,7 @@ const iconBtn = 'relative inline-flex h-10 w-10 items-center justify-center roun
 </script>
 
 <template>
-  <header class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-14 gap-y-2 px-5 py-3 sm:px-8">
+  <header class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-14 gap-y-2 md:gap-x-24 px-5 py-3 sm:px-8">
     <SiteLogo />
     <nav aria-label="Main" class="order-3 flex w-full gap-7 text-[13px] sm:order-none sm:w-auto">
       <NuxtLink
@@ -28,6 +29,15 @@ const iconBtn = 'relative inline-flex h-10 w-10 items-center justify-center roun
       </NuxtLink>
     </nav>
     <div class="ml-auto flex items-center gap-0.5">
+      <NuxtLink to="/wishlist" :class="iconBtn">
+        <IconHeart />
+        <span class="sr-only">Saved, {{ savedCount }} items</span>
+        <span
+          v-if="savedCount"
+          aria-hidden="true"
+          class="absolute top-1 right-[3px] min-w-4 rounded-full bg-ink px-1 text-center text-[10px] leading-4 font-semibold text-white"
+        >{{ savedCount }}</span>
+      </NuxtLink>
       <a href="#" aria-label="Account" :class="iconBtn"><IconUser /></a>
       <NuxtLink to="/cart" :class="iconBtn">
         <IconBag />

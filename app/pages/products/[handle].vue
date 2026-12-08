@@ -69,7 +69,7 @@ const colourList = computed(() => product.value!.variants.map((v) => v.colour.to
     <section class="mx-auto flex max-w-[1280px] flex-wrap gap-14 px-5 pt-28 sm:px-8">
       <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-[18px]">
         <div class="eyebrow text-muted">About this diary</div>
-        <h2 class="font-display text-[44px] leading-[1.05] font-bold tracking-[-0.02em]">
+        <h2 class="text-[44px] leading-[1.05] font-bold tracking-[-0.02em]">
           A quiet place for <em class="font-medium text-bottle">your money.</em>
         </h2>
         <p class="text-body">
@@ -89,7 +89,7 @@ const colourList = computed(() => product.value!.variants.map((v) => v.colour.to
       </div>
       <div class="grid min-w-0 flex-[1_1_420px] grid-cols-1 content-start gap-4 sm:grid-cols-2">
         <div v-for="([title, text], i) in steps" :key="title" class="flex flex-col gap-2 rounded-md bg-soft p-6">
-          <div class="font-display text-[40px] leading-none font-bold text-bottle">0{{ i + 1 }}</div>
+          <div class="text-[40px] leading-none font-bold text-bottle">0{{ i + 1 }}</div>
           <div class="font-semibold">{{ title }}</div>
           <div class="text-sm text-muted">{{ text }}</div>
         </div>
@@ -112,7 +112,7 @@ const colourList = computed(() => product.value!.variants.map((v) => v.colour.to
       <div class="eyebrow mb-4 text-muted">Policies</div>
       <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
         <div v-for="c in policyCards" :key="c.title" class="flex flex-col gap-2.5 rounded-md border border-line p-7">
-          <h3 class="font-display text-2xl font-bold tracking-[-0.02em]">{{ c.title }}</h3>
+          <h3 class="text-2xl font-bold tracking-[-0.02em]">{{ c.title }}</h3>
           <ul class="flex list-disc flex-col gap-1.5 pl-[18px] text-sm text-body">
             <li v-for="i in c.items" :key="i">{{ i }}</li>
           </ul>
@@ -123,7 +123,7 @@ const colourList = computed(() => product.value!.variants.map((v) => v.colour.to
 
     <!-- Also in -->
     <section class="mx-auto max-w-[1280px] px-5 pt-24 sm:px-8">
-      <h2 class="font-display mb-7 text-4xl font-bold tracking-[-0.02em]">Also in</h2>
+      <h2 class="mb-7 text-4xl font-bold tracking-[-0.02em]">Also in</h2>
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
         <NuxtLink
           v-for="v in product.variants"

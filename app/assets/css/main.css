@@ -17,7 +17,8 @@
   --color-night: #161615;
   --color-ash: #ada9a1;
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
   --font-display: "Fraunces", Georgia, serif;
 }
 

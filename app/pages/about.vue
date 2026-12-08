@@ -6,7 +6,7 @@ const site = useSite()
 <template>
   <article class="mx-auto max-w-[760px] px-5 pt-10 sm:px-8">
     <div class="eyebrow text-muted">About the Museum</div>
-    <h1 class="font-display mt-3 mb-8 text-5xl leading-[1.02] font-bold tracking-[-0.02em]">
+    <h1 class="mt-3 mb-8 text-5xl leading-[1.02] font-bold tracking-[-0.02em]">
       Every page, a <em class="font-medium text-bottle">small exhibit.</em>
     </h1>
     <div class="flex flex-col gap-5 text-body">

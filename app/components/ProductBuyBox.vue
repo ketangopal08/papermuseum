@@ -67,7 +67,7 @@ const btn = 'inline-flex h-[52px] w-full items-center justify-center gap-2 round
         <div class="eyebrow text-muted">
           Exhibit No. {{ product.exhibitNumber ?? '—' }}<template v-if="product.tagline"> · {{ product.tagline }}</template>
         </div>
-        <h1 class="font-display mt-2.5 mb-1.5 text-[56px] leading-none font-bold tracking-[-0.02em]">{{ product.title }}</h1>
+        <h1 class="mt-2.5 mb-1.5 text-[56px] leading-none font-bold tracking-[-0.02em]">{{ product.title }}</h1>
         <div class="text-[22px] font-medium">{{ formatMoney(variant.price) }}</div>
       </div>
 

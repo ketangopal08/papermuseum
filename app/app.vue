@@ -3,7 +3,7 @@
 const { loaded, load } = useCart()
 
 useHead({
-  titleTemplate: (title) => (title ? `${title} · Paper Museum` : 'Paper Museum — Paper objects for everyday rituals'),
+  titleTemplate: (title) => (title ? `${title} · Paper Museum` : 'Paper Museum — Diaries for everyday rituals'),
 })
 if (!loaded.value) await load().catch(() => {})
 </script>

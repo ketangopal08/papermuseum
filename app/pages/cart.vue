@@ -12,7 +12,7 @@ const qtyBtn = 'h-[42px] w-11 text-[17px] disabled:opacity-40'
 
 <template>
   <section class="mx-auto max-w-[1120px] px-5 pt-6 sm:px-8">
-    <h1 class="font-display mb-7 text-5xl leading-none font-bold tracking-[-0.02em]">Your cart</h1>
+    <h1 class="mb-7 text-5xl leading-none font-bold tracking-[-0.02em]">Your cart</h1>
 
     <div v-if="lines.length === 0" class="flex flex-col items-start gap-5 py-10">
       <p class="text-body">Your cart is empty.</p>
@@ -59,7 +59,7 @@ const qtyBtn = 'h-[42px] w-11 text-[17px] disabled:opacity-40'
         <div class="flex justify-between text-sm"><span class="text-muted">Shipping</span><span>Free</span></div>
         <div class="flex items-baseline justify-between border-t border-[#e4e1d9] pt-3.5">
           <span class="font-semibold">Estimated total</span>
-          <span class="font-display text-[26px] font-bold">{{ formatMoney(cart?.subtotal) }}</span>
+          <span class="text-[26px] font-bold">{{ formatMoney(cart?.subtotal) }}</span>
         </div>
         <div class="rounded-md bg-white px-3 py-2.5 text-xs text-muted">Free shipping on all orders. New Year offer: enter code {{ site.promo.code }} at checkout.</div>
         <p v-if="preview" role="status" class="rounded-md border border-dashed border-[#b8b3a8] px-3 py-2.5 text-xs text-body">
