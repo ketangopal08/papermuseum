@@ -48,7 +48,7 @@ async function moveToCart(variantId: string, handle: string) {
 
     <ClientOnly>
       <p v-if="loading" class="text-sm text-muted">Loading…</p>
-      <div v-else-if="!saved.length" class="flex flex-col items-start gap-4 rounded-md bg-paper p-10">
+      <div v-else-if="!saved.length" class="flex flex-col items-start gap-4 rounded-box bg-paper p-10">
         <p class="text-muted">Nothing saved yet. Tap the heart on any diary to keep it here.</p>
         <NuxtLink to="/" class="inline-flex h-11 items-center rounded-md bg-ink px-6 text-sm font-medium text-white">Browse diaries</NuxtLink>
       </div>
@@ -56,15 +56,15 @@ async function moveToCart(variantId: string, handle: string) {
         <div v-for="{ product, variant } in saved" :key="variant.id" class="flex flex-col gap-3">
           <NuxtLink
             :to="{ path: `/products/${product.handle}`, query: { colour: variant.colour } }"
-            class="relative flex aspect-[1/0.9] items-center justify-center overflow-hidden rounded-md bg-paper"
+            class="relative flex aspect-[1/0.9] items-center justify-center overflow-hidden rounded-box bg-paper"
           >
             <HeartButton
               :handle="product.handle"
               :variant-id="variant.id"
               :label="`${product.title}, ${variant.colour}`"
-              class="absolute top-3 right-3 h-8 w-8 rounded-full bg-white/70 [&_svg]:h-4 [&_svg]:w-4"
+              class="absolute top-3 right-3 z-10 h-8 w-8 rounded-full bg-white/80 [&_svg]:h-4 [&_svg]:w-4"
             />
-            <DiaryCover :image="variant.image" :alt="`${product.title} — ${variant.colour}`" class="w-[40%]" />
+            <DiaryCover :image="variant.image" :alt="`${product.title} — ${variant.colour}`" fill />
           </NuxtLink>
           <div class="flex items-baseline justify-between gap-3">
             <div class="text-[13px]">{{ product.title }} — {{ variant.colour }}</div>

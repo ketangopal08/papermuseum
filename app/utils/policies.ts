@@ -113,7 +113,7 @@ export function getPolicies(site: Site): Policy[] {
         {
           heading: 'About us',
           body: [
-            `This website is run by Paper Museum, ${site.city}, ${site.deliveryState}, India. Contact: ${site.email}, ${site.phone}.`,
+            `This website is run by Paper Museum, ${site.address}. Contact: ${site.email}, ${site.phone}.`,
           ],
         },
         {

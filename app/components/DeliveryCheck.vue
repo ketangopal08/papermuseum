@@ -23,7 +23,7 @@ function check() {
 </script>
 
 <template>
-  <form class="flex flex-col gap-2.5 rounded-md bg-soft p-[18px]" @submit.prevent="check">
+  <form class="flex flex-col gap-2.5 rounded-box bg-soft p-[18px]" @submit.prevent="check">
     <label for="pincode" class="text-[13px] font-semibold">Check delivery</label>
     <div class="flex gap-2">
       <input

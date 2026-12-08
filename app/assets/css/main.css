@@ -20,6 +20,9 @@
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-hand: "Caveat", cursive;
   --font-display: "Fraunces", Georgia, serif;
+
+  /* Corner radius for boxes: image tiles, cards, panels, banners. */
+  --radius-box: 23px;
 }
 
 html {

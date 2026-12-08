@@ -29,8 +29,8 @@ const qtyBtn = 'h-[42px] w-11 text-[17px] disabled:opacity-40'
 
         <div v-for="line in lines" :key="line.id" class="grid grid-cols-[1fr_auto_auto] items-center gap-4 border-b border-line py-6">
           <div class="flex min-w-0 items-center gap-[18px]">
-            <div class="flex h-[120px] w-[110px] flex-none items-center justify-center bg-paper">
-              <DiaryCover :image="line.image" :alt="`${line.productTitle} — ${line.colour}`" class="w-[66px]" />
+            <div class="relative flex h-[120px] w-[110px] flex-none items-center justify-center overflow-hidden rounded-box bg-paper">
+              <DiaryCover :image="line.image" :alt="`${line.productTitle} — ${line.colour}`" fill />
             </div>
             <div class="min-w-0">
               <NuxtLink :to="{ path: `/products/${line.productHandle}`, query: { colour: line.colour } }" class="text-base font-medium">
@@ -54,7 +54,7 @@ const qtyBtn = 'h-[42px] w-11 text-[17px] disabled:opacity-40'
         <NuxtLink to="/" class="mt-5 inline-block text-sm underline">← Continue shopping</NuxtLink>
       </div>
 
-      <aside class="flex flex-[1_1_300px] flex-col gap-3.5 rounded-md bg-soft p-7">
+      <aside class="flex flex-[1_1_300px] flex-col gap-3.5 rounded-box bg-soft p-7">
         <div class="flex justify-between text-sm"><span class="text-muted">Subtotal</span><span>{{ formatMoney(cart?.subtotal) }}</span></div>
         <div class="flex justify-between text-sm"><span class="text-muted">Shipping</span><span>Free</span></div>
         <div class="flex items-baseline justify-between border-t border-[#e4e1d9] pt-3.5">

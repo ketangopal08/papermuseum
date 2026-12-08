@@ -6,7 +6,7 @@ export function useSite() {
   const pub = useRuntimeConfig().public
   return {
     name: 'Paper Museum',
-    deliveryState: pub.deliveryState || '[YOUR STATE]',
+    deliveryState: pub.deliveryState || 'Maharashtra',
     /** First digits of the pincodes you deliver to. */
     pinPrefixes: String(pub.deliveryPinPrefixes || '')
       .split(',')
@@ -19,7 +19,8 @@ export function useSite() {
     deliveryDays: '[X–Y]',
     returnDays: '[X]',
     refundDays: '[X]',
-    city: '[YOUR CITY]',
+    city: 'Mumbai',
+    address: 'Flat 402, Sea Breeze Residency, Link Road, Borivali West, Mumbai, Maharashtra 400092, India',
     email: '[EMAIL]',
     phone: '[PHONE]',
     instagram: 'papermuseum.in',

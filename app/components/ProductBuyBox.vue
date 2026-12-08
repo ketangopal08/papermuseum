@@ -47,8 +47,8 @@ const btn = 'inline-flex h-[52px] w-full items-center justify-center gap-2 round
   <div class="flex flex-wrap items-start gap-14">
     <!-- Gallery -->
     <div class="flex min-w-0 flex-[1.15_1_520px] flex-col gap-3.5">
-      <div class="flex aspect-square items-center justify-center bg-paper">
-        <DiaryCover :key="variant.id" :image="variant.image" :alt="`${product.title} — ${variant.colour}`" eager class="w-[54%]" />
+      <div class="relative flex aspect-square items-center justify-center overflow-hidden rounded-box bg-paper">
+        <DiaryCover :key="variant.id" :image="variant.image" :alt="`${product.title} — ${variant.colour}`" eager fill />
       </div>
       <div class="grid grid-cols-4 gap-3.5">
         <div

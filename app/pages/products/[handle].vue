@@ -88,7 +88,7 @@ const colourList = computed(() => product.value!.variants.map((v) => v.colour.to
         </details>
       </div>
       <div class="grid min-w-0 flex-[1_1_420px] grid-cols-1 content-start gap-4 sm:grid-cols-2">
-        <div v-for="([title, text], i) in steps" :key="title" class="flex flex-col gap-2 rounded-md bg-soft p-6">
+        <div v-for="([title, text], i) in steps" :key="title" class="flex flex-col gap-2 rounded-box bg-soft p-6">
           <div class="text-[40px] leading-none font-bold text-bottle">0{{ i + 1 }}</div>
           <div class="font-semibold">{{ title }}</div>
           <div class="text-sm text-muted">{{ text }}</div>
@@ -111,7 +111,7 @@ const colourList = computed(() => product.value!.variants.map((v) => v.colour.to
     <section class="mx-auto max-w-[1280px] px-5 pt-24 sm:px-8">
       <div class="eyebrow mb-4 text-muted">Policies</div>
       <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
-        <div v-for="c in policyCards" :key="c.title" class="flex flex-col gap-2.5 rounded-md border border-line p-7">
+        <div v-for="c in policyCards" :key="c.title" class="flex flex-col gap-2.5 rounded-box border border-line p-7">
           <h3 class="text-2xl font-bold tracking-[-0.02em]">{{ c.title }}</h3>
           <ul class="flex list-disc flex-col gap-1.5 pl-[18px] text-sm text-body">
             <li v-for="i in c.items" :key="i">{{ i }}</li>
@@ -132,8 +132,8 @@ const colourList = computed(() => product.value!.variants.map((v) => v.colour.to
           class="flex flex-col gap-2.5"
           @click="scrollToTop"
         >
-          <div class="flex aspect-[1/0.9] items-center justify-center bg-paper">
-            <DiaryCover :image="v.image" :alt="`${product.title} — ${v.colour}`" class="w-[42%]" />
+          <div class="relative flex aspect-[1/0.9] items-center justify-center overflow-hidden rounded-box bg-paper">
+            <DiaryCover :image="v.image" :alt="`${product.title} — ${v.colour}`" fill />
           </div>
           <div class="flex justify-between font-medium">
             <span>{{ v.colour }}</span><span>{{ formatMoney(v.price) }}</span>

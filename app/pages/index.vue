@@ -32,6 +32,19 @@ const trust = [
   { title: 'Secure payments', text: 'UPI, cards, net banking', icon: 'shield' },
 ]
 
+// "As Seen on Social": photo (or video) posts, each tied to a colour of the diary.
+// Add `video: '/videos/….mp4'` to a post to play a muted, looping clip instead of the photo.
+const socialPosts: { media: string; video?: string; alt: string; colour: number }[] = [
+  { media: '/images/habit-tracker.jpg', alt: 'A habit tracker page on a sunlit desk', colour: 1 },
+  { media: '/images/banner-tea-by-the-water.jpg', alt: 'Tea and a book on a table by the water', colour: 0 },
+  { media: '/images/diary-journal-in-hand.jpg', alt: 'A green cloth journal held in hand', colour: 0 },
+  { media: '/images/banner-journal-and-print.jpg', alt: 'An open handwritten journal beside a framed print', colour: 2 },
+  { media: '/images/hero-notebooks.jpg', alt: 'Two notebooks against a dark green backdrop', colour: 1 },
+]
+const social = computed(() =>
+  socialPosts.map((post, i) => ({ ...post, key: i, variant: variants.value[post.colour % Math.max(1, variants.value.length)] ?? null })),
+)
+
 // Top picks row: arrows scroll it when the cards overflow.
 const rail = ref<HTMLElement | null>(null)
 const canScroll = ref({ back: false, next: false })
@@ -90,9 +103,9 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
 
     <!-- Featured product -->
     <section v-if="product && current" class="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-5 pt-20 sm:px-8 md:grid-cols-[1.1fr_1fr] md:gap-12">
-      <div class="relative flex aspect-[493/533] items-center justify-center overflow-hidden rounded-md bg-paper">
-        <DiaryCover :key="current.id" :image="current.image" :alt="`${product.title} — ${current.colour}`" class="fade-in w-[52%]" />
-        <div v-if="variants.length > 1" class="absolute top-1/2 right-5 flex -translate-y-1/2 flex-col gap-2.5">
+      <div class="relative flex aspect-[493/533] items-center justify-center overflow-hidden rounded-box bg-paper">
+        <DiaryCover :key="current.id" :image="current.image" :alt="`${product.title} — ${current.colour}`" fill class="fade-in" />
+        <div v-if="variants.length > 1" class="absolute top-1/2 right-5 z-10 flex -translate-y-1/2 flex-col gap-2.5">
           <button
             v-for="(v, i) in variants"
             :key="v.id"
@@ -203,54 +216,91 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
         </div>
       </div>
 
-      <div ref="rail" class="no-scrollbar -mx-5 flex snap-x gap-5 overflow-x-auto px-5 sm:mx-0 sm:px-0" @scroll.passive="updateRail">
+      <div ref="rail" class="no-scrollbar -mx-5 flex snap-x gap-6 overflow-x-auto px-5 sm:mx-0 sm:px-0" @scroll.passive="updateRail">
         <NuxtLink
           v-for="v in variants"
           :key="v.id"
           :to="{ path: productHref, query: { colour: v.colour } }"
-          class="group flex w-[72%] shrink-0 snap-start flex-col gap-3 sm:w-[calc((100%-40px)/3)]"
+          class="group flex w-[80%] shrink-0 snap-start flex-col border-b border-field pb-6 sm:w-[calc((100%-48px)/3)]"
         >
-          <div class="relative flex aspect-[1/0.9] items-center justify-center overflow-hidden rounded-md bg-paper">
-            <span
-              v-if="!v.availableForSale"
-              class="absolute top-0 left-4 rounded-b-md bg-ink px-2 py-0.5 text-[10px] font-medium text-white"
-            >Coming soon</span>
+          <div class="relative flex aspect-square items-center justify-center overflow-hidden rounded-box bg-paper">
+            <span class="absolute top-5 left-5 z-10 rounded-md bg-white px-2.5 py-1 text-[13px] font-medium shadow-[0_1px_2px_rgba(0,0,0,.06)]">
+              {{ v.availableForSale ? 'New' : 'Coming soon' }}
+            </span>
             <HeartButton
               v-if="product"
               :handle="product.handle"
               :variant-id="v.id"
               :label="`${product.title}, ${v.colour}`"
-              class="absolute top-3 right-3 h-8 w-8 rounded-full bg-white/70 [&_svg]:h-4 [&_svg]:w-4"
+              class="absolute top-5 right-5 z-10 h-8 w-8 [&_svg]:h-[22px] [&_svg]:w-[22px]"
             />
-            <DiaryCover :image="v.image" :alt="`${product?.title} — ${v.colour}`" class="w-[40%] transition duration-300 group-hover:-translate-y-1" />
+            <DiaryCover :image="v.image" :alt="`${product?.title} — ${v.colour}`" fill class="transition duration-500 group-hover:scale-[1.03]" />
           </div>
-          <div>
-            <div class="text-[13px]">{{ product?.title }} — {{ v.colour }}</div>
-            <div class="mt-0.5 text-[13px] text-muted">{{ formatMoney(v.price) }}</div>
+          <h3 class="mt-7 text-xl font-medium tracking-[-0.01em]">{{ product?.title }} — {{ v.colour }}</h3>
+          <div class="mt-4 flex items-baseline gap-2.5">
+            <span class="text-[17px] font-medium">{{ formatMoney(v.price) }}</span>
+            <span v-if="v.availableForSale" class="text-[13px] text-muted">₹{{ site.promo.price }} with {{ site.promo.code }}</span>
           </div>
-          <div class="flex gap-2">
-            <span
-              v-for="o in variants"
-              :key="o.id"
-              aria-hidden="true"
-              class="h-3.5 w-3.5 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,.15)]"
-              :class="o.id === v.id ? 'ring-1 ring-ink ring-offset-2 ring-offset-[#f5f3ee]' : ''"
-              :style="{ background: o.swatch }"
-            />
-          </div>
+          <p class="mt-3 text-[15px] text-muted">{{ product?.tagline ?? 'Money diary' }} · Track, save, keep for years</p>
         </NuxtLink>
+      </div>
+    </section>
+
+    <!-- As seen on social -->
+    <section class="mt-24 bg-[#efece6] py-16">
+      <div class="mx-auto mb-10 flex max-w-[1280px] items-end justify-between gap-4 px-5 sm:px-8">
+        <h2 class="text-[clamp(26px,3vw,34px)] font-semibold">As Seen on <span class="font-hand text-[1.25em] font-semibold text-bottle">Social</span></h2>
+        <a :href="site.instagramUrl" target="_blank" rel="noreferrer" class="text-[13px] font-medium underline underline-offset-4">
+          @{{ site.instagram }}
+        </a>
+      </div>
+
+      <div class="no-scrollbar flex snap-x gap-6 overflow-x-auto scroll-pl-5 pr-5 pl-5 sm:scroll-pl-8 sm:pl-8 md:scroll-pl-[max(32px,calc((100vw-1216px)/2))] md:pl-[max(32px,calc((100vw-1216px)/2))]">
+        <article
+          v-for="post in social"
+          :key="post.key"
+          class="flex w-[72%] shrink-0 snap-start flex-col overflow-hidden rounded-box bg-white sm:w-[44%] md:w-[30%] lg:w-[23%]"
+        >
+          <a :href="site.instagramUrl" target="_blank" rel="noreferrer" class="group relative block aspect-[9/14] overflow-hidden bg-paper" :aria-label="`${post.alt} — see it on Instagram`">
+            <video
+              v-if="post.video"
+              :src="post.video"
+              :poster="post.media"
+              autoplay
+              muted
+              loop
+              playsinline
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+            <img v-else :src="post.media" :alt="post.alt" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+          </a>
+          <div v-if="post.variant && product" class="flex items-center gap-4 px-5 py-4">
+            <div class="relative h-14 w-10 shrink-0 overflow-hidden rounded-[4px] bg-paper">
+              <DiaryCover :image="post.variant.image" :alt="`${product.title} — ${post.variant.colour}`" fill />
+            </div>
+            <div class="min-w-0">
+              <div class="truncate text-[14px] font-medium">{{ product.title }} — {{ post.variant.colour }}</div>
+              <NuxtLink
+                :to="{ path: productHref, query: { colour: post.variant.colour } }"
+                class="mt-1 inline-block text-[13px] font-semibold underline underline-offset-4"
+              >
+                Shop Now
+              </NuxtLink>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- Banner -->
     <section class="mx-auto max-w-[1280px] px-5 pt-24 sm:px-8">
-      <div class="banner relative overflow-hidden rounded-md px-8 py-14 text-ink md:px-14 md:py-20">
+      <div class="banner relative overflow-hidden rounded-box px-8 py-14 text-ink md:px-14 md:py-20">
         <div class="relative flex flex-col items-start gap-5">
           <div class="font-hand text-[26px] leading-none text-muted">Start small…</div>
           <h2 class="text-[clamp(36px,4.4vw,54px)] leading-[1.08] font-semibold">
             Begin Your First<br />Money Ritual
           </h2>
-          <p class="max-w-[400px] text-[15px] text-muted">One diary, one month, one honest look at your money.</p>
+          <p class="max-w-[400px] text-[15px] text-body">One diary, one month, one honest look at your money.</p>
           <NuxtLink
             :to="productHref"
             class="mt-2 inline-flex h-11 items-center gap-2.5 rounded-full bg-ink px-6 text-[13px] font-medium text-white transition hover:bg-black"
@@ -265,11 +315,11 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
 </template>
 
 <style scoped>
-/* Photo banner: the desk photo, softly faded into the page on the left so the text reads. */
+/* Photo banner: an open journal and a framed print, faded into the page on the left so the text reads. */
 .banner {
   background:
-    linear-gradient(90deg, #f5f3ee 0%, #f5f3ee 30%, rgba(245, 243, 238, 0.85) 45%, rgba(245, 243, 238, 0.2) 65%, rgba(245, 243, 238, 0) 80%),
-    url('/images/habit-tracker.jpg') right 62% / cover no-repeat;
+    linear-gradient(90deg, rgba(245, 243, 238, 0.96) 0%, rgba(245, 243, 238, 0.88) 35%, rgba(245, 243, 238, 0.25) 62%, rgba(245, 243, 238, 0) 80%),
+    url('/images/banner-journal-and-print.jpg') 60% 45% / cover no-repeat;
 }
 
 .no-scrollbar {

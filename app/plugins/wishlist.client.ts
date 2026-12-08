@@ -1,3 +1,4 @@
+import type { Ref } from 'vue'
 import { WISHLIST_KEY, type WishItem } from '~/composables/useWishlist'
 
 export default defineNuxtPlugin((nuxtApp) => {
@@ -6,7 +7,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.hook('app:suspense:resolve', () => {
     if (loaded) return
     loaded = true
-    const items = nuxtApp.runWithContext(() => useState<WishItem[]>('wishlist', () => []))
+    const items = nuxtApp.runWithContext(() => useState<WishItem[]>('wishlist', () => [])) as Ref<WishItem[]>
     try {
       const saved = JSON.parse(localStorage.getItem(WISHLIST_KEY) ?? '[]')
       if (Array.isArray(saved)) {

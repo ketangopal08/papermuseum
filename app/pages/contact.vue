@@ -5,7 +5,7 @@ const rows = [
   ['Email', site.email],
   ['Phone / WhatsApp', site.phone],
   ['Instagram', `@${site.instagram}`],
-  ['Address', `${site.city}, ${site.deliveryState}, India`],
+  ['Address', site.address],
 ]
 </script>
 

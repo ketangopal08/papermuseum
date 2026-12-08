@@ -51,7 +51,7 @@ export default defineNuxtConfig({
     shopifyWebhookSecret: process.env.SHOPIFY_WEBHOOK_SECRET ?? '',
     public: {
       featuredHandle: process.env.NUXT_PUBLIC_FEATURED_HANDLE ?? 'rupee-ritual',
-      deliveryState: process.env.NUXT_PUBLIC_DELIVERY_STATE ?? '[YOUR STATE]',
+      deliveryState: process.env.NUXT_PUBLIC_DELIVERY_STATE ?? 'Maharashtra',
       deliveryPinPrefixes: process.env.NUXT_PUBLIC_DELIVERY_PIN_PREFIXES ?? '',
     },
   },
