@@ -17,6 +17,10 @@ export default defineNuxtConfig({
         },
       ],
       link: [
+        // Paper Museum emblem. SVG for modern browsers, .ico fallback, PNG for iOS home screen.
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32 48x48' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
