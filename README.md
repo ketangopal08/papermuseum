@@ -1,18 +1,19 @@
 # Paper Museum — storefront
 
-Custom **Nuxt 4 + Tailwind CSS** frontend for **papermuseum.in**, with Shopify as
-the backend (products, stock, orders, checkout). Built from the Paper Museum design.
+Custom **Nuxt 4 + Tailwind CSS** frontend for **papermuseum.in**. The store backend
+(products, stock, orders, checkout) is swappable: see *Store backends* below.
+Built from the Paper Museum design.
 
 ## Run it
 
 ```bash
 npm install
-cp .env.example .env    # optional: leave Shopify values empty for sample data
+cp .env.example .env    # optional: COMMERCE_PROVIDER=mock runs on sample data
 npm run dev             # http://localhost:3000
 ```
 
-Without Shopify credentials the site runs on **sample data**
-(`server/utils/mock.ts`): Rupee Ritual in bottle green, cream and a third colour,
+With `COMMERCE_PROVIDER=mock` (the default) the site runs on **sample data**
+(`server/commerce/mock.ts`): Rupee Ritual in bottle green, cream and a third colour,
 with no prices yet. The cart works (kept in a cookie); Checkout shows a preview note.
 
 ## Pages
@@ -40,11 +41,27 @@ Customize* (logo, bottle green `#11603A`, fonts).
 | `POST /api/cart/update` `{ lineId, quantity }` | Change quantity; `0` removes the line |
 | `POST /api/revalidate` | Shopify webhook: clears the product cache |
 
+## Store backends
+
+Pages and API routes never talk to a store directly. They go through one
+interface, `CommerceProvider` (`server/commerce/types.ts`), and the factory
+(`server/commerce/factory.ts`) picks the implementation from `COMMERCE_PROVIDER`
+(`NUXT_COMMERCE_PROVIDER` in production):
+
+| Value | Class | File |
+| --- | --- | --- |
+| `mock` | `MockProvider` | `server/commerce/mock.ts` |
+| `shopify` | `ShopifyProvider` | `server/commerce/shopify.ts` |
+
+To add a backend: write a class that implements `CommerceProvider`, register it
+in `PROVIDERS` in `factory.ts`, and set `COMMERCE_PROVIDER` to its name.
+
 ## Connect Shopify
 
 1. In Shopify, install the **Headless** sales channel and create a storefront.
-   Put the store domain and the **public Storefront API token** in `.env`
-   (in production set `NUXT_SHOPIFY_STORE_DOMAIN`, `NUXT_SHOPIFY_STOREFRONT_TOKEN`,
+   Set `COMMERCE_PROVIDER=shopify` and put the store domain and the
+   **public Storefront API token** in `.env`
+   (in production set `NUXT_COMMERCE_PROVIDER`, `NUXT_SHOPIFY_STORE_DOMAIN`, `NUXT_SHOPIFY_STOREFRONT_TOKEN`,
    `NUXT_SHOPIFY_WEBHOOK_SECRET`, or the names in `.env.example` at build time).
 2. Create the product **Rupee Ritual** with handle `rupee-ritual` and an option
    named **Colour** (Bottle green, Cream, …). Give each variant its own image and price.
@@ -83,7 +100,8 @@ app/composables/      useCart (cart state + actions), useSite (store details)
 app/utils/            formatMoney, policy text
 app/assets/css/       Tailwind theme (colours, fonts)
 server/api/           products, cart, revalidate endpoints
-server/utils/         Shopify Storefront client, cart, sample data
+server/commerce/      store backends: CommerceProvider interface, factory, Shopify, sample data
+server/utils/         cached catalog, cart cookie
 shared/types/         types used by both app and server
 public/images/        Rupee Ritual cover images
 ```

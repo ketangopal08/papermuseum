@@ -63,7 +63,7 @@ const qtyBtn = 'h-[42px] w-11 text-[17px] disabled:opacity-40'
         </div>
         <div class="rounded-md bg-white px-3 py-2.5 text-xs text-muted">Free shipping on all orders. New Year offer: enter code {{ site.promo.code }} at checkout.</div>
         <p v-if="preview" role="status" class="rounded-md border border-dashed border-[#b8b3a8] px-3 py-2.5 text-xs text-body">
-          Preview mode: checkout opens on Shopify once the store is connected (see README).
+          Preview mode: checkout opens once a store is connected (see README).
         </p>
         <button class="inline-flex h-[52px] w-full items-center justify-center rounded-full bg-ink px-7 text-sm font-medium text-white" :disabled="busy" @click="checkout">
           Checkout

@@ -44,7 +44,10 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    // Server only. Leave empty to run on sample data.
+    // Server only. Which store backend to use: mock (sample data) or shopify.
+    // See server/commerce/factory.ts.
+    commerceProvider: process.env.COMMERCE_PROVIDER ?? 'mock',
+    // Shopify (used when commerceProvider is "shopify").
     shopifyStoreDomain: process.env.SHOPIFY_STORE_DOMAIN ?? '',
     shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN ?? '',
     shopifyApiVersion: process.env.SHOPIFY_API_VERSION ?? '2026-10',

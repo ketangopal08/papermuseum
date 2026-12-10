@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 401, statusMessage: 'Invalid signature' })
   }
 
-  // Cached product data lives under cache:<group>:<name>:… (see server/utils/shopify.ts).
+  // Cached product data lives under cache:<group>:<name>:… (see server/utils/catalog.ts).
   const storage = useStorage('cache')
   const prefix = `${PRODUCT_CACHE.group}:${PRODUCT_CACHE.name}`
   const keys = await storage.getKeys(prefix)

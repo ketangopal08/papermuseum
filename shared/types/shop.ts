@@ -1,4 +1,4 @@
-// Types shared by the app (pages, components) and the server (Shopify layer).
+// Types shared by the app (pages, components) and the server (store backends in server/commerce).
 
 export interface Money {
   amount: string
@@ -58,7 +58,7 @@ export interface CartLine {
 
 export interface Cart {
   id: string
-  /** Shopify's hosted checkout. Null while running on sample data. */
+  /** The store's hosted checkout (Shopify). Null while running on sample data. */
   checkoutUrl: string | null
   totalQuantity: number
   subtotal: Money | null
