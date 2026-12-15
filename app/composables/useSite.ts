@@ -6,7 +6,16 @@ export function useSite() {
   const pub = useRuntimeConfig().public
   return {
     name: 'Paper Museum',
+    /** Live address, no trailing slash. Set NUXT_PUBLIC_SITE_URL before launch. */
+    url: String(pub.siteUrl || 'https://papermuseum.in').replace(/\/+$/, ''),
+    /** Other ways people type the brand, so search engines treat them as the same name. */
+    alternateNames: ['PaperMuseum', 'Paper Museum India', 'papermuseum.in'],
+    tagline: 'Journals, diaries and stationery made to be kept',
+    /** False until launch: no prices, no cart, product pages not indexed. */
+    salesOpen: Boolean(pub.salesOpen),
     deliveryState: pub.deliveryState || 'Maharashtra',
+    /** Google's code for the delivery state (ISO 3166-2, without "IN-"). Set to '' to deliver across all of India. */
+    deliveryRegionCode: 'MH',
     /** First digits of the pincodes you deliver to. */
     pinPrefixes: String(pub.deliveryPinPrefixes || '')
       .split(',')
@@ -20,11 +29,12 @@ export function useSite() {
     returnDays: '[X]',
     refundDays: '[X]',
     city: 'Mumbai',
-    address: 'Flat 402, Sea Breeze Residency, Link Road, Borivali West, Mumbai, Maharashtra 400092, India',
+    // Registered address: fill in once it's final. While it's a [PLACEHOLDER] it's hidden everywhere.
+    address: '[ADDRESS]',
     email: '[EMAIL]',
     phone: '[PHONE]',
     instagram: 'papermuseum.in',
-    instagramUrl: 'https://instagram.com/papermuseum.in',
+    instagramUrl: 'https://www.instagram.com/papermuseum.in/',
     whatsappUrl: '#',
   }
 }

@@ -2,6 +2,16 @@
 import type { Product } from '#shared/types/shop'
 
 const site = useSite()
+
+usePageSeo({
+  title: `${site.name} — Stationery Journals & Money Diaries, India`,
+  fullTitle: true,
+  description: site.salesOpen
+    ? `Indian stationery brand from Mumbai. Shop Rupee Ritual, our A5 money journal and budget diary for hisab-kitab on paper. Free shipping across ${site.deliveryState}.`
+    : 'Indian stationery brand from Mumbai, making journals and money diaries for hisab-kitab on paper. Rupee Ritual, our money diary, is coming soon.',
+  path: '/',
+})
+
 const { data: product } = await useFetch<Product>(`/api/products/${site.featuredHandle}`)
 
 const variants = computed(() => product.value?.variants ?? [])
@@ -41,8 +51,12 @@ const socialPosts: { media: string; video?: string; alt: string; colour: number 
   { media: '/images/banner-journal-and-print.jpg', alt: 'An open handwritten journal beside a framed print', colour: 2 },
   { media: '/images/hero-notebooks.jpg', alt: 'Two notebooks against a dark green backdrop', colour: 1 },
 ]
+// Before launch, posts showing the diary itself are left out (it is revealed at launch).
+const productPhotos = ['/images/diary-journal-in-hand.jpg']
 const social = computed(() =>
-  socialPosts.map((post, i) => ({ ...post, key: i, variant: variants.value[post.colour % Math.max(1, variants.value.length)] ?? null })),
+  socialPosts
+    .filter((post) => site.salesOpen || !productPhotos.includes(post.media))
+    .map((post, i) => ({ ...post, key: i, variant: variants.value[post.colour % Math.max(1, variants.value.length)] ?? null })),
 )
 
 // Top picks row: arrows scroll it when the cards overflow.
@@ -80,7 +94,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
             Diaries for <em class="font-hand text-[1.2em] leading-[0.8] font-semibold not-italic text-cream">everyday</em> rituals
           </h1>
           <p class="max-w-[480px] text-base text-mint">
-            Rupee Ritual is our money diary, in {{ countWord }} colours. A calm place to track what you earn, spend and save, made to be kept for years.
+            <template v-if="site.salesOpen">Rupee Ritual is our money diary, in {{ countWord }} colours.</template><template v-else>Rupee Ritual, our money diary, is coming soon.</template> A calm place to track what you earn, spend and save, made to be kept for years.
           </p>
           <div>
             <NuxtLink :to="productHref" class="inline-flex h-[52px] items-center gap-2 rounded-full bg-cream px-7 text-sm font-semibold text-bottle-dark">
@@ -91,11 +105,16 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
       </div>
 
       <div class="relative h-[440px] md:h-auto">
-        <img
+        <!-- Largest image on the first screen: loaded first, never lazy -->
+        <NuxtImg
           src="/images/hero-notebooks-spread.jpg"
-          alt="Colourful notebooks in green, orange, cream and teal scattered on a soft yellow surface"
+          alt="A hand writing a handwritten note inside a book on a desk"
           width="736"
           height="920"
+          sizes="xs:100vw md:50vw lg:640px"
+          loading="eager"
+          fetchpriority="high"
+          :preload="{ fetchPriority: 'high' }"
           class="absolute inset-0 h-full w-full object-cover"
         />
       </div>
@@ -104,8 +123,8 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
     <!-- Featured product -->
     <section v-if="product && current" class="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-5 pt-20 sm:px-8 md:grid-cols-[1.1fr_1fr] md:gap-12">
       <div class="relative flex aspect-[493/533] items-center justify-center overflow-hidden rounded-box bg-paper">
-        <DiaryCover :key="current.id" :image="current.image" :alt="`${product.title} — ${current.colour}`" fill class="fade-in" />
-        <div v-if="variants.length > 1" class="absolute top-1/2 right-5 z-10 flex -translate-y-1/2 flex-col gap-2.5">
+        <DiaryCover :key="current.id" :image="current.image" :alt="productAlt(product, current.colour)" fill class="fade-in" />
+        <div v-if="site.salesOpen && variants.length > 1" class="absolute top-1/2 right-5 z-10 flex -translate-y-1/2 flex-col gap-2.5">
           <button
             v-for="(v, i) in variants"
             :key="v.id"
@@ -121,17 +140,17 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
       <div class="flex flex-col justify-center gap-5 md:py-6">
         <span class="w-fit rounded-full bg-[#e6e3dc] px-2.5 py-1 text-[10px] font-medium tracking-[0.08em] uppercase">New</span>
         <div>
-          <h2 class="text-[clamp(30px,3.2vw,38px)] leading-tight font-semibold"><NuxtLink :to="{ path: productHref, query: { colour: current.colour } }" class="hover:underline">{{ product.title }}</NuxtLink></h2>
+          <h2 class="text-[clamp(30px,3.2vw,38px)] leading-tight font-semibold"><NuxtLink :to="site.salesOpen ? { path: productHref, query: { colour: current.colour } } : productHref" class="hover:underline">{{ product.title }}</NuxtLink></h2>
           <div class="mt-2 flex flex-wrap items-center gap-3">
-            <span class="text-lg font-medium">{{ formatMoney(current.price) }}</span>
-            <span class="rounded-full bg-bottle-dark px-2.5 py-1 text-[11px] font-medium text-white">
+            <span v-if="current.price" class="text-lg font-medium">{{ formatMoney(current.price) }}</span>
+            <span v-if="site.salesOpen" class="rounded-full bg-bottle-dark px-2.5 py-1 text-[11px] font-medium text-white">
               ₹{{ site.promo.price }} with code {{ site.promo.code }}
             </span>
           </div>
         </div>
         <p class="max-w-[460px] text-sm leading-relaxed text-muted">{{ product.description }}</p>
 
-        <div>
+        <div v-if="site.salesOpen">
           <div class="mb-2.5 text-[13px] text-muted">
             Colour: <span class="text-ink">{{ current.colour }}</span><template v-if="!current.availableForSale"> · Coming soon</template>
           </div>
@@ -171,7 +190,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
         </div>
         <p v-if="addError" role="alert" class="text-sm text-[#a3341f]">{{ addError }}</p>
 
-        <ul class="mt-2 grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-3">
+        <ul v-if="site.salesOpen" class="mt-2 grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-3">
           <li v-for="t in trust" :key="t.title" class="flex items-center gap-3">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
               <template v-if="t.icon === 'truck'"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></template>
@@ -188,7 +207,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
     </section>
 
     <!-- Top picks -->
-    <section id="new" class="mx-auto max-w-[1280px] px-5 pt-24 sm:px-8">
+    <section v-if="site.salesOpen" id="new" class="mx-auto max-w-[1280px] px-5 pt-24 sm:px-8">
       <span class="inline-block rounded-full bg-[#e6e3dc] px-3 py-1 text-[11px] font-medium">Best Sellers</span>
       <div class="mt-3 mb-8 flex items-end justify-between gap-4">
         <h2 class="text-[clamp(28px,3.2vw,36px)] font-semibold">/ Top Picks <em class="font-normal">For You</em></h2>
@@ -234,12 +253,13 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
               :label="`${product.title}, ${v.colour}`"
               class="absolute top-5 right-5 z-10 h-8 w-8 [&_svg]:h-[22px] [&_svg]:w-[22px]"
             />
-            <DiaryCover :image="v.image" :alt="`${product?.title} — ${v.colour}`" fill class="transition duration-500 group-hover:scale-[1.03]" />
+            <DiaryCover :image="v.image" :alt="product ? productAlt(product, v.colour) : v.colour" fill class="transition duration-500 group-hover:scale-[1.03]" />
           </div>
           <h3 class="mt-7 text-xl font-medium tracking-[-0.01em]">{{ product?.title }} — {{ v.colour }}</h3>
           <div class="mt-4 flex items-baseline gap-2.5">
-            <span class="text-[17px] font-medium">{{ formatMoney(v.price) }}</span>
-            <span v-if="v.availableForSale" class="text-[13px] text-muted">₹{{ site.promo.price }} with {{ site.promo.code }}</span>
+            <span v-if="v.price" class="text-[17px] font-medium">{{ formatMoney(v.price) }}</span>
+            <span v-else class="text-[15px] text-muted">Coming soon</span>
+            <span v-if="v.availableForSale && site.salesOpen" class="text-[13px] text-muted">₹{{ site.promo.price }} with {{ site.promo.code }}</span>
           </div>
           <p class="mt-3 text-[15px] text-muted">{{ product?.tagline ?? 'Money diary' }} · Track, save, keep for years</p>
         </NuxtLink>
@@ -272,11 +292,11 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
               playsinline
               class="absolute inset-0 h-full w-full object-cover"
             />
-            <img v-else :src="post.media" :alt="post.alt" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+            <NuxtImg v-else :src="post.media" :alt="post.alt" sizes="xs:72vw sm:44vw md:30vw lg:300px" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
           </a>
-          <div v-if="post.variant && product" class="flex items-center gap-4 px-5 py-4">
+          <div v-if="site.salesOpen && post.variant && product" class="flex items-center gap-4 px-5 py-4">
             <div class="relative h-14 w-10 shrink-0 overflow-hidden rounded-[4px] bg-paper">
-              <DiaryCover :image="post.variant.image" :alt="`${product.title} — ${post.variant.colour}`" fill />
+              <DiaryCover :image="post.variant.image" :alt="productAlt(product, post.variant.colour)" fill sizes="xs:80px" />
             </div>
             <div class="min-w-0">
               <div class="truncate text-[14px] font-medium">{{ product.title }} — {{ post.variant.colour }}</div>
@@ -289,6 +309,28 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- About the brand: tells people (and search engines) what Paper Museum makes -->
+    <section aria-labelledby="about-brand" class="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 px-5 pt-24 sm:px-8 md:grid-cols-[1fr_1.2fr] md:gap-14">
+      <div>
+        <div class="eyebrow text-muted">About Paper Museum</div>
+        <h2 id="about-brand" class="mt-3 text-[clamp(28px,3.2vw,36px)] leading-tight font-semibold">
+          Stationery, <em class="font-normal">made to be kept</em>
+        </h2>
+      </div>
+      <div class="flex flex-col gap-4 text-[15px] leading-relaxed text-body">
+        <p>
+          Paper Museum is an Indian stationery brand. We make journals, diaries and planners the way a museum looks after its objects: slowly, with care,
+          and made to last well beyond the year printed on them. Every piece carries its own exhibit number.
+        </p>
+        <p>
+          Our first exhibit is
+          <NuxtLink :to="productHref" class="text-ink underline underline-offset-2">Rupee Ritual</NuxtLink>, a money diary and budget journal for tracking
+          what you earn, spend and save, one month at a time. No apps, no notifications, just pen and paper.
+        </p>
+        <NuxtLink to="/about" class="w-fit text-[13px] font-medium text-ink underline underline-offset-2">Read our story</NuxtLink>
       </div>
     </section>
 

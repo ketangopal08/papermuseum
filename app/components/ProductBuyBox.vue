@@ -4,6 +4,7 @@ import type { Product } from '#shared/types/shop'
 const props = defineProps<{ product: Product }>()
 
 const route = useRoute()
+const site = useSite()
 const router = useRouter()
 const { add, busy, checkout } = useCart()
 
@@ -48,9 +49,9 @@ const btn = 'inline-flex h-[52px] w-full items-center justify-center gap-2 round
     <!-- Gallery -->
     <div class="flex min-w-0 flex-[1.15_1_520px] flex-col gap-3.5">
       <div class="relative flex aspect-square items-center justify-center overflow-hidden rounded-box bg-paper">
-        <DiaryCover :key="variant.id" :image="variant.image" :alt="`${product.title} — ${variant.colour}`" eager fill />
+        <DiaryCover :key="variant.id" :image="variant.image" :alt="productAlt(product, variant.colour)" eager fill />
       </div>
-      <div class="grid grid-cols-4 gap-3.5">
+      <div v-if="site.salesOpen" class="grid grid-cols-4 gap-3.5">
         <div
           v-for="label in ['inside pages', 'in hand', 'binding', 'on desk']"
           :key="label"
@@ -68,15 +69,15 @@ const btn = 'inline-flex h-[52px] w-full items-center justify-center gap-2 round
           Exhibit No. {{ product.exhibitNumber ?? '—' }}<template v-if="product.tagline"> · {{ product.tagline }}</template>
         </div>
         <h1 class="mt-2.5 mb-1.5 text-[56px] leading-none font-bold tracking-[-0.02em]">{{ product.title }}</h1>
-        <div class="text-[22px] font-medium">{{ formatMoney(variant.price) }}</div>
+        <div v-if="site.salesOpen" class="text-[22px] font-medium">{{ formatMoney(variant.price) }}</div>
       </div>
 
       <p class="text-body">{{ product.description }}</p>
 
-      <div>
+      <div v-if="site.salesOpen">
         <div class="mb-2.5 text-[13px]">
           Colour: <strong>{{ variant.colour }}</strong>
-          <span v-if="!variant.availableForSale" class="text-muted"> · Coming soon</span>
+          <span v-if="site.salesOpen && !variant.availableForSale" class="text-muted"> · Coming soon</span>
         </div>
         <div role="radiogroup" aria-label="Colour" class="flex gap-2.5">
           <button
@@ -95,7 +96,23 @@ const btn = 'inline-flex h-[52px] w-full items-center justify-center gap-2 round
         </div>
       </div>
 
-      <div class="flex flex-col gap-3">
+      <!-- Before launch: no price, no cart (NUXT_PUBLIC_SALES_OPEN) -->
+      <div v-if="!site.salesOpen" class="flex flex-col gap-3 rounded-box bg-soft p-6">
+        <div class="font-hand text-[26px] leading-none text-bottle">Coming soon</div>
+        <p class="text-sm text-body">
+          We’re putting the finishing touches on this exhibit. Follow us on Instagram to hear first when it opens.
+        </p>
+        <a
+          :href="site.instagramUrl"
+          target="_blank"
+          rel="noreferrer"
+          :class="[btn, 'bg-ink text-white hover:bg-black']"
+        >
+          Follow @{{ site.instagram }}
+        </a>
+      </div>
+
+      <div v-else class="flex flex-col gap-3">
         <div class="flex flex-wrap items-center gap-3">
           <div class="inline-flex h-[52px] items-center rounded-full border border-field">
             <button type="button" aria-label="Decrease quantity" class="h-[50px] w-12 text-lg" @click="qty = Math.max(1, qty - 1)">−</button>
@@ -114,7 +131,8 @@ const btn = 'inline-flex h-[52px] w-full items-center justify-center gap-2 round
         <p v-if="error" role="alert" class="text-sm text-[#a3341f]">{{ error }}</p>
       </div>
 
-      <DeliveryCheck />
+      <!-- Delivery check comes back at launch, when dispatch times are set -->
+      <DeliveryCheck v-if="site.salesOpen" />
     </div>
   </div>
 </template>

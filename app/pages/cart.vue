@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Your cart' })
+usePageSeo({ title: 'Your cart', description: 'Your Paper Museum cart.', path: '/cart', noindex: true })
 
 const route = useRoute()
 const site = useSite()
@@ -30,7 +30,7 @@ const qtyBtn = 'h-[42px] w-11 text-[17px] disabled:opacity-40'
         <div v-for="line in lines" :key="line.id" class="grid grid-cols-[1fr_auto_auto] items-center gap-4 border-b border-line py-6">
           <div class="flex min-w-0 items-center gap-[18px]">
             <div class="relative flex h-[120px] w-[110px] flex-none items-center justify-center overflow-hidden rounded-box bg-paper">
-              <DiaryCover :image="line.image" :alt="`${line.productTitle} — ${line.colour}`" fill />
+              <DiaryCover :image="line.image" :alt="`${line.productTitle} — ${line.colour}`" fill sizes="xs:160px" />
             </div>
             <div class="min-w-0">
               <NuxtLink :to="{ path: `/products/${line.productHandle}`, query: { colour: line.colour } }" class="text-base font-medium">

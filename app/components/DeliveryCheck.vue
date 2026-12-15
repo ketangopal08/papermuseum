@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const site = useSite()
+// Dispatch days show only once they're set in useSite (not a [PLACEHOLDER]).
+const dispatchKnown = !site.dispatchDays.startsWith('[')
 const pin = ref('')
 const result = ref<{ ok: boolean; text: string } | null>(null)
 
@@ -15,7 +17,7 @@ function check() {
   } else if (site.pinPrefixes.length === 0) {
     result.value = { ok: true, text: `We deliver within ${site.deliveryState}. Your pincode will be confirmed at checkout.` }
   } else if (site.pinPrefixes.some((p) => pin.value.startsWith(p))) {
-    result.value = { ok: true, text: `Yes, we deliver to ${pin.value}. Dispatched in ${site.dispatchDays} working days.` }
+    result.value = { ok: true, text: `Yes, we deliver to ${pin.value}.${dispatchKnown ? ` Dispatched in ${site.dispatchDays} working days.` : ''}` }
   } else {
     result.value = { ok: false, text: `Sorry, we only deliver within ${site.deliveryState} for now.` }
   }
@@ -38,7 +40,7 @@ function check() {
       <button type="submit" class="h-11 rounded-md bg-ink px-[18px] text-white">Check</button>
     </div>
     <p aria-live="polite" class="text-xs" :class="result ? (result.ok ? 'text-bottle' : 'text-[#a3341f]') : 'text-muted'">
-      {{ result?.text ?? `Delivering within ${site.deliveryState} for now · Dispatched in ${site.dispatchDays} days` }}
+      {{ result?.text ?? `Delivering within ${site.deliveryState} for now${dispatchKnown ? ` · Dispatched in ${site.dispatchDays} days` : ''}` }}
     </p>
   </form>
 </template>

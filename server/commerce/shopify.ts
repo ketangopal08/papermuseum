@@ -20,6 +20,7 @@ const PRODUCT_FIELDS = `
   handle
   title
   description
+  seo { title description }
   exhibitNumber: metafield(namespace: "custom", key: "exhibit_number") { value }
   tagline: metafield(namespace: "custom", key: "tagline") { value }
   size: metafield(namespace: "custom", key: "size") { value }
@@ -98,6 +99,7 @@ interface RawProduct {
   handle: string
   title: string
   description: string
+  seo: { title: string | null; description: string | null } | null
   exhibitNumber: Field
   tagline: Field
   size: Field
@@ -154,6 +156,7 @@ function toProduct(p: RawProduct): Product {
     description: p.description,
     exhibitNumber: p.exhibitNumber?.value ?? null,
     tagline: p.tagline?.value ?? null,
+    seo: { title: p.seo?.title || null, description: p.seo?.description || null },
     specs: {
       size: p.size?.value ?? null,
       pages: p.pages?.value ?? null,

@@ -36,7 +36,7 @@ async function subscribe() {
           <a :href="site.instagramUrl" target="_blank" rel="noreferrer" aria-label="Instagram" class="inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-black/5">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></svg>
           </a>
-          <a :href="site.whatsappUrl" aria-label="WhatsApp" class="inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-black/5">
+          <a v-if="site.whatsappUrl !== '#'" :href="site.whatsappUrl" aria-label="WhatsApp" class="inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-black/5">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 9.5z" /></svg>
           </a>
         </div>
@@ -57,15 +57,15 @@ async function subscribe() {
         <NuxtLink to="/policies/shipping" :class="link">Shipping &amp; Delivery</NuxtLink>
         <NuxtLink to="/policies/refund" :class="link">Return Policy</NuxtLink>
         <NuxtLink to="/policies/refund" :class="link">Cancellations</NuxtLink>
-        <NuxtLink to="/policies/terms" :class="link">Promotion Terms &amp; Conditions</NuxtLink>
+        <NuxtLink v-if="site.salesOpen" to="/policies/terms" :class="link">Promotion Terms &amp; Conditions</NuxtLink>
       </nav>
 
       <!-- Contact -->
       <nav aria-label="Contact" class="col-span-2 flex flex-col gap-3.5 sm:col-span-1">
         <div class="text-[15px] font-semibold text-ink">Contact Us</div>
-        <NuxtLink to="/policies/refund" :class="bigLink">Start A Return</NuxtLink>
+        <NuxtLink v-if="site.salesOpen" to="/policies/refund" :class="bigLink">Start A Return</NuxtLink>
         <NuxtLink to="/contact" :class="bigLink">Write To Us</NuxtLink>
-        <a :href="site.whatsappUrl" :class="bigLink">WhatsApp Us</a>
+        <a v-if="site.whatsappUrl !== '#'" :href="site.whatsappUrl" :class="bigLink">WhatsApp Us</a>
         <NuxtLink to="/cart" :class="bigLink">Your Cart</NuxtLink>
       </nav>
 
@@ -111,7 +111,7 @@ async function subscribe() {
           <span class="font-semibold tracking-wide">INDIA</span>
           <span class="text-muted">· Delivering across {{ site.deliveryState }}</span>
         </div>
-        <address class="mt-2 pl-[26px] text-[13px] text-muted not-italic">{{ site.address }}</address>
+        <address v-if="!site.address.startsWith('[')" class="mt-2 pl-[26px] text-[13px] text-muted not-italic">{{ site.address }}</address>
       </div>
     </div>
 

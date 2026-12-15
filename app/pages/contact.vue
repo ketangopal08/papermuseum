@@ -1,12 +1,19 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Contact Us' })
 const site = useSite()
+usePageSeo({
+  title: 'Contact Us',
+  description: 'Questions about an order or a Paper Museum diary? Email, call or WhatsApp us. We usually reply within one working day.',
+  path: '/contact',
+  // Kept out of Google until the real email and phone number are filled in.
+  noindex: [site.email, site.phone].some((v) => v.startsWith('[')),
+})
+// Rows still holding a [PLACEHOLDER] are left out until they're filled in.
 const rows = [
   ['Email', site.email],
   ['Phone / WhatsApp', site.phone],
   ['Instagram', `@${site.instagram}`],
   ['Address', site.address],
-]
+].filter(([, v]) => !v?.startsWith('['))
 </script>
 
 <template>

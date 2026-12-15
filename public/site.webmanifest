@@ -1,0 +1,13 @@
+{
+  "name": "Paper Museum",
+  "short_name": "Paper Museum",
+  "description": "Journals, diaries and stationery made to be kept.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f5f3ee",
+  "theme_color": "#11603a",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

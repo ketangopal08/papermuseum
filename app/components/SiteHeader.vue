@@ -38,7 +38,7 @@ const iconBtn = 'relative inline-flex h-10 w-10 items-center justify-center roun
           class="absolute top-1 right-[3px] min-w-4 rounded-full bg-ink px-1 text-center text-[10px] leading-4 font-semibold text-white"
         >{{ savedCount }}</span>
       </NuxtLink>
-      <a href="#" aria-label="Account" :class="iconBtn"><IconUser /></a>
+      <!-- Account icon: add back once customer accounts exist (it linked nowhere). -->
       <NuxtLink to="/cart" :class="iconBtn">
         <IconBag />
         <span class="sr-only">Cart, {{ count }} items</span>

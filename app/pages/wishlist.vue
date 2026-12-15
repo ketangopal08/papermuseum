@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Product } from '#shared/types/shop'
 
-useSeoMeta({ title: 'Saved' })
+usePageSeo({ title: 'Saved', description: 'Diaries you saved at Paper Museum.', path: '/wishlist', noindex: true })
 
 const { items, toggle } = useWishlist()
 const { add, busy } = useCart()
@@ -64,11 +64,11 @@ async function moveToCart(variantId: string, handle: string) {
               :label="`${product.title}, ${variant.colour}`"
               class="absolute top-3 right-3 z-10 h-8 w-8 rounded-full bg-white/80 [&_svg]:h-4 [&_svg]:w-4"
             />
-            <DiaryCover :image="variant.image" :alt="`${product.title} — ${variant.colour}`" fill />
+            <DiaryCover :image="variant.image" :alt="productAlt(product, variant.colour)" fill sizes="xs:50vw md:25vw lg:320px" />
           </NuxtLink>
           <div class="flex items-baseline justify-between gap-3">
             <div class="text-[13px]">{{ product.title }} — {{ variant.colour }}</div>
-            <div class="text-[13px] text-muted">{{ formatMoney(variant.price) }}</div>
+            <div class="text-[13px] text-muted">{{ variant.price ? formatMoney(variant.price) : 'Coming soon' }}</div>
           </div>
           <button
             type="button"

@@ -1,6 +1,11 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'About' })
 const site = useSite()
+usePageSeo({
+  title: 'Our Story: Indian Stationery Brand, Mumbai',
+  description:
+    'Paper Museum is an Indian stationery brand from Mumbai. We make journals and diaries slowly, with care, made to last. Meet Rupee Ritual, Exhibit No. 01.',
+  path: '/about',
+})
 </script>
 
 <template>
@@ -15,7 +20,7 @@ const site = useSite()
         carries its own exhibit number.
       </p>
       <p>Our first exhibit is Rupee Ritual, a money diary for anyone who wants a calmer, clearer relationship with what they earn, spend and save.</p>
-      <p>[YOUR STORY — who you are, why you started Paper Museum, where it’s made.]</p>
+      <!-- TODO before launch: add your story here (who you are, why you started Paper Museum, where it’s made). -->
     </div>
     <NuxtLink :to="`/products/${site.featuredHandle}`" class="mt-10 inline-flex h-[52px] items-center rounded-full bg-ink px-7 text-sm font-medium text-white">
       Meet Rupee Ritual

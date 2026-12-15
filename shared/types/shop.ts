@@ -41,6 +41,8 @@ export interface Product {
   /** Product metafield custom.tagline, e.g. "Money diary". */
   tagline: string | null
   specs: ProductSpecs
+  /** SEO title and description from the store backend (empty means: use our defaults). */
+  seo: { title: string | null; description: string | null }
   variants: Variant[]
 }
 
