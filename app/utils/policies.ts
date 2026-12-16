@@ -88,6 +88,7 @@ export function getPolicies(site: Site): Policy[] {
           heading: 'What we collect',
           body: [
             'When you place an order we collect your name, email, phone number and delivery address. Payments are processed by Razorpay; we never see or store your card or UPI details.',
+            'We use Google Analytics to understand how visitors use this website, such as which pages are viewed and how people find us. It uses cookies and collects anonymous usage data, not your name or contact details. You can opt out with Google’s browser add-on at tools.google.com/dlpage/gaoptout.',
           ],
         },
         {
@@ -99,7 +100,7 @@ export function getPolicies(site: Site): Policy[] {
         {
           heading: 'Who we share it with',
           body: [
-            'Your details are shared only with the services needed to run the store: Shopify (orders), Razorpay (payments) and our courier partner (delivery).',
+            'Your details are shared only with the services needed to run the store: WooCommerce (orders), Razorpay (payments) and our courier partner (delivery).',
           ],
         },
         { heading: 'Your choices', body: [`To see, correct or delete your data, write to ${site.email}.`] },

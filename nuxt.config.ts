@@ -57,7 +57,16 @@ export default defineNuxtConfig({
 
   // Responsive WebP/AVIF images. On Vercel this uses Vercel's image optimiser;
   // locally it uses IPX. Remote product photos must come from a listed domain.
-  modules: ['@nuxt/image'],
+  modules: ['@nuxt/image', '@nuxt/scripts'],
+
+  // Google Analytics 4. The ID comes from NUXT_PUBLIC_SCRIPTS_GOOGLE_ANALYTICS_ID,
+  // set in Vercel for Production only. Empty ID = GA is never loaded
+  // (localhost, previews). Loaded after the page is ready by app/plugins/analytics.client.ts.
+  scripts: {
+    registry: {
+      googleAnalytics: { id: '' },
+    },
+  },
   image: {
     format: ['avif', 'webp'],
     quality: 75,

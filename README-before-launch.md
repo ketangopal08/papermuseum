@@ -99,6 +99,11 @@ NUXT_PUBLIC_SALES_OPEN=true npm run dev
   - Add the TXT record Google gives you in Hostinger → DNS.
   - Submit `https://papermuseum.in/sitemap.xml`.
   - Do this right after the SEO update goes live, so Home and About start getting indexed.
+- [ ] **Google Analytics** (property created, ID `G-3PPJYVB6FZ`):
+  - Vercel → Settings → Environment Variables: `NUXT_PUBLIC_SCRIPTS_GOOGLE_ANALYTICS_ID` = `G-3PPJYVB6FZ`, **Production only**. Redeploy.
+  - Open papermuseum.in, click between a few pages, then check GA → Reports → **Realtime**: each page should appear.
+  - GA → Admin → Search Console links: connect it once Search Console is verified.
+  - At launch: add e-commerce events (view_item, add_to_cart, begin_checkout, purchase).
 - [ ] **Optional:** purge the Hostinger cache for admin.papermuseum.in (hPanel → Cache) so WordPress's "noindex" applies immediately.
 
 ## Temporary photos (replace with your own)
