@@ -1,9 +1,16 @@
-// /sitemap.xml: every public page, with products read from Shopify so new
+// /sitemap.xml: every public page, with products read from the store backend so new
 // products are listed automatically (refreshed with the product cache).
 // Pages worth finding in Google. Contact and policy pages are still crawled
 // through the footer links, but are not listed here: they hold little search
 // value and stay noindex while their text has [PLACEHOLDERS].
-const STATIC_PAGES = ['/', '/about']
+//
+// lastmod tells Google when a page's text last changed. Update the date when you
+// change a page's words or photos (not for small layout tweaks), or Google learns
+// to ignore it. Format: YYYY-MM-DD.
+const STATIC_PAGES: { path: string; lastmod: string }[] = [
+  { path: '/', lastmod: '2026-12-15' },
+  { path: '/about', lastmod: '2026-12-15' },
+]
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -13,9 +20,10 @@ export default defineEventHandler(async (event) => {
   const products = salesOpen() ? await getProducts().catch(() => []) : []
 
   const urls = [
-    ...STATIC_PAGES.map((path) => ({ loc: `${base}${path === '/' ? '/' : path}`, images: [] as string[] })),
+    ...STATIC_PAGES.map(({ path, lastmod }) => ({ loc: `${base}${path}`, lastmod, images: [] as string[] })),
     ...products.map((p) => ({
       loc: `${base}/products/${p.handle}`,
+      lastmod: null as string | null, // the store backend doesn't give a reliable date yet
       images: [...new Set(p.variants.map((v) => v.image?.url).filter((u): u is string => Boolean(u)))].map((u) =>
         /^https?:\/\//.test(u) ? u : `${base}${u}`,
       ),
@@ -25,7 +33,7 @@ export default defineEventHandler(async (event) => {
   const body = urls
     .map(
       (u) =>
-        `  <url>\n    <loc>${esc(u.loc)}</loc>\n${u.images.map((i) => `    <image:image><image:loc>${esc(i)}</image:loc></image:image>\n`).join('')}  </url>`,
+        `  <url>\n    <loc>${esc(u.loc)}</loc>\n${u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : ''}${u.images.map((i) => `    <image:image><image:loc>${esc(i)}</image:loc></image:image>\n`).join('')}  </url>`,
     )
     .join('\n')
 

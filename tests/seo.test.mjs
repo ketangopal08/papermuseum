@@ -84,6 +84,7 @@ function parse(html) {
 const pages = new Map() // path -> { status, headers, parsed }
 const linkSources = new Map() // href -> first page it was found on
 let sitemapUrls = []
+let sitemapEntries = [] // { loc, lastmod }
 
 before(async () => {
   const queue = [...START_PAGES]
@@ -103,6 +104,10 @@ before(async () => {
   }
   const sm = await get('/sitemap.xml')
   sitemapUrls = [...sm.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
+  sitemapEntries = [...sm.text.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({
+    loc: m[1].match(/<loc>([^<]+)<\/loc>/)?.[1].trim(),
+    lastmod: m[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1].trim(),
+  }))
 })
 
 const isIndexable = (p) => !/noindex/i.test(p.parsed?.robots ?? 'noindex') && !/noindex/i.test(p.headers.get('x-robots-tag') ?? '')
@@ -223,6 +228,24 @@ test('every indexable page is in the sitemap; noindex pages are not', () => {
     assert.ok(!inSitemap.has(path), `${path} must not be in the sitemap`)
     assert.ok(!isIndexable(pages.get(path)), `${path} must be noindex`)
   }
+})
+
+test('sitemap: every page (not products) has a real "last updated" date', () => {
+  const today = new Date().toISOString().slice(0, 10)
+  for (const { loc, lastmod } of sitemapEntries) {
+    if (loc.includes('/products/')) continue // no reliable date from the store yet
+    assert.match(lastmod ?? '', /^\d{4}-\d{2}-\d{2}$/, `${loc} has no <lastmod> date`)
+    assert.ok(lastmod <= today, `${loc} has a <lastmod> in the future: ${lastmod}`)
+  }
+})
+
+test('an address ending in / redirects (301) to the one without it', async () => {
+  for (const [from, to] of [['/about/', '/about'], ['/about/?ref=ig', '/about?ref=ig'], ['/policies/shipping/', '/policies/shipping']]) {
+    const res = await get(from)
+    assert.equal(res.status, 301, `${from} answers ${res.status}, expected 301`)
+    assert.equal(res.headers.get('location'), to, `${from} redirects to ${res.headers.get('location')}`)
+  }
+  assert.equal((await get('/')).status, 200, 'the home page itself must not redirect')
 })
 
 test('other addresses (vercel.app, previews) are noindex; papermuseum.in is not', async () => {
