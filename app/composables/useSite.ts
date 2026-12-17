@@ -35,6 +35,7 @@ export function useSite() {
     phone: '[PHONE]',
     instagram: 'papermuseum.in',
     instagramUrl: 'https://www.instagram.com/papermuseum.in/',
+    youtubeUrl: 'https://www.youtube.com/@papermuseum.studio',
     whatsappUrl: '#',
   }
 }

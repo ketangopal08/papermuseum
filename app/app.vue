@@ -21,7 +21,7 @@ useJsonLd('organization', {
   logo: { '@type': 'ImageObject', url: abs('/logo-512.png'), width: 512, height: 512 },
   image: abs(DEFAULT_SOCIAL_IMAGE),
   description: `${site.name} is an Indian stationery brand making journals, diaries and planners made to be kept.`,
-  sameAs: [site.instagramUrl].filter(filled),
+  sameAs: [site.instagramUrl, site.youtubeUrl].filter(filled),
   ...(filled(site.email) ? { email: site.email } : {}),
   ...(filled(site.email) || filled(site.phone)
     ? {

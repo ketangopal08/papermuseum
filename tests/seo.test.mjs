@@ -122,7 +122,7 @@ test('no dummy links (#, empty, javascript:, http:)', () => {
 
 test('external links are https and point at our own accounts', () => {
   const external = [...linkSources.keys()].filter((h) => /^https?:\/\//.test(h))
-  for (const href of external) assert.match(href, /^https:\/\/(www\.)?(instagram\.com\/papermuseum\.in|wa\.me\/|papermuseum\.in)/, `unexpected external link ${href}`)
+  for (const href of external) assert.match(href, /^https:\/\/(www\.)?(instagram\.com\/papermuseum\.in|youtube\.com\/@papermuseum\.studio|wa\.me\/|papermuseum\.in)/, `unexpected external link ${href}`)
 })
 
 test('a missing page returns a real 404 and is noindex', async () => {
