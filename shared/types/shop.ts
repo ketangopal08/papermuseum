@@ -66,3 +66,52 @@ export interface Cart {
   subtotal: Money | null
   lines: CartLine[]
 }
+
+export interface AccountOrderItem {
+  name: string
+  quantity: number
+  total: Money
+  image: ShopImage | null
+}
+
+/** A postal address as shown in the account area. Empty fields are ''. */
+export interface AccountAddress {
+  name: string
+  line1: string
+  line2: string
+  city: string
+  /** WooCommerce state code, e.g. "MH". */
+  state: string
+  postcode: string
+  /** ISO country code, e.g. "IN". */
+  country: string
+  phone: string
+}
+
+/** One order shown on the "My orders" page. */
+export interface AccountOrder {
+  id: string
+  number: string
+  /** ISO 8601, UTC. */
+  date: string
+  status: string
+  statusLabel: string
+  total: Money
+  items: AccountOrderItem[]
+  /** ISO 8601, UTC, or null when it has not happened. */
+  paidAt: string | null
+  completedAt: string | null
+  /** Last change to the order (used for the date of a cancel or refund). */
+  updatedAt: string | null
+  shipping: AccountAddress | null
+  billing: AccountAddress | null
+}
+
+/** The customer's own details on the "My details" page. Read-only. */
+export interface AccountDetails {
+  name: string
+  email: string
+  phone: string
+  shipping: AccountAddress | null
+  billing: AccountAddress | null
+}

@@ -8,6 +8,7 @@ export default defineEventHandler((event) => {
     'Allow: /',
     'Disallow: /cart',
     'Disallow: /wishlist',
+    'Disallow: /account',
     'Disallow: /api/',
     '',
     `Sitemap: ${siteUrl()}/sitemap.xml`,

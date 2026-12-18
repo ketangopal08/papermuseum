@@ -1,6 +1,7 @@
 import { MockProvider } from './mock'
 import { ShopifyProvider } from './shopify'
 import type { CommerceProvider } from './types'
+import { WooCommerceProvider } from './woocommerce'
 
 /**
  * The one place that decides which store backend the site uses.
@@ -15,6 +16,7 @@ const PROVIDERS: Record<string, (config: ReturnType<typeof useRuntimeConfig>) =>
       storefrontToken: c.shopifyStorefrontToken,
       apiVersion: c.shopifyApiVersion,
     }),
+  woocommerce: (c) => new WooCommerceProvider({ url: c.woocommerceUrl }),
 }
 
 let instance: CommerceProvider | null = null

@@ -23,6 +23,8 @@ const PRODUCT = '/products/rupee-ritual'
 const START_PAGES = ['/', '/about', '/contact', PRODUCT, '/wishlist', '/cart', '/policies/shipping', '/policies/refund', '/policies/privacy', '/policies/terms']
 // Pages that must never be in Google, whatever the mode.
 const ALWAYS_NOINDEX = ['/cart', '/wishlist']
+// Account pages: 404 while sales are closed; noindex once launched. Never in the sitemap.
+const ACCOUNT_PAGES = ['/account', '/account/login', '/account/set-password', '/account/details', '/account/orders/1002']
 
 async function get(path, { host = SITE_HOST, method = 'GET', body } = {}) {
   const res = await fetch(BASE + path, {
@@ -201,10 +203,10 @@ test('no [PLACEHOLDER] text visible on any page', () => {
 
 // ---------- robots.txt, sitemap, duplicates ----------
 
-test('robots.txt allows the site, blocks cart/wishlist/api, and names the sitemap', async () => {
+test('robots.txt allows the site, blocks cart/wishlist/account/api, and names the sitemap', async () => {
   const res = await get('/robots.txt')
   assert.equal(res.status, 200)
-  for (const path of ['/cart', '/wishlist', '/api/']) assert.match(res.text, new RegExp(`Disallow: ${path.replace('/', '\\/')}`), `robots.txt does not block ${path}`)
+  for (const path of ['/cart', '/wishlist', '/account', '/api/']) assert.match(res.text, new RegExp(`Disallow: ${path.replace('/', '\\/')}`), `robots.txt does not block ${path}`)
   assert.match(res.text, /Sitemap: https:\/\/papermuseum\.in\/sitemap\.xml/)
   assert.doesNotMatch(res.text, /Disallow: \/\s*$/m, 'robots.txt blocks the whole site')
 })
@@ -257,9 +259,22 @@ test('other addresses (vercel.app, previews) are noindex; papermuseum.in is not'
   assert.match(pages.get('/about').parsed.robots, /^index/)
 })
 
+test('account pages are never in the sitemap', () => {
+  for (const path of ACCOUNT_PAGES) assert.ok(!sitemapUrls.includes(SITE + path), `${path} must not be in the sitemap`)
+})
+
 // ---------- Mode: coming soon vs launched ----------
 
 if (!SALES_OPEN) {
+  test('coming soon: account pages answer 404 and the site links to none of them', async () => {
+    for (const path of ACCOUNT_PAGES) {
+      const res = await get(path)
+      assert.equal(res.status, 404, `${path} answers ${res.status}, expected 404`)
+      assert.match(parse(res.text).robots, /noindex/, `${path} 404 must be noindex`)
+    }
+    for (const href of linkSources.keys()) assert.ok(!href.startsWith('/account'), `link to ${href} found while sales are closed`)
+  })
+
   test('coming soon: no price anywhere (pages, page data, API)', async () => {
     for (const [path, p] of pages) assert.doesNotMatch(p.text ?? '', /₹\s?\d/, `${path} contains a ₹ price`)
     const api = JSON.parse((await get(`/api/products/rupee-ritual`)).text)
@@ -289,6 +304,17 @@ if (!SALES_OPEN) {
     assert.equal(res.status, 403)
   })
 } else {
+  test('launched: account pages open, are noindex, and have one <h1>', async () => {
+    for (const path of ACCOUNT_PAGES) {
+      const res = await get(path)
+      assert.equal(res.status, 200, `${path} answers ${res.status}`)
+      const p = parse(res.text)
+      assert.match(p.robots, /noindex/, `${path} must be noindex`)
+      assert.equal(p.h1Count, 1, `${path} has ${p.h1Count} <h1>`)
+      assert.ok(p.title.length > 0 && p.title.length <= 60, `${path} title length`)
+    }
+  })
+
   test('launched: product page is indexable, in the sitemap, with Product + Breadcrumb data', () => {
     const p = pages.get(PRODUCT)
     assert.ok(isIndexable(p), 'product page is noindex after launch')

@@ -29,6 +29,10 @@ const iconBtn = 'relative inline-flex h-10 w-10 items-center justify-center roun
       </NuxtLink>
     </nav>
     <div class="ml-auto flex items-center gap-0.5">
+      <NuxtLink v-if="site.salesOpen" to="/account" :class="iconBtn">
+        <IconUser />
+        <span class="sr-only">Account</span>
+      </NuxtLink>
       <NuxtLink to="/wishlist" :class="iconBtn">
         <IconHeart />
         <span class="sr-only">Saved, {{ savedCount }} items</span>
@@ -38,7 +42,6 @@ const iconBtn = 'relative inline-flex h-10 w-10 items-center justify-center roun
           class="absolute top-1 right-[3px] min-w-4 rounded-full bg-ink px-1 text-center text-[10px] leading-4 font-semibold text-white"
         >{{ savedCount }}</span>
       </NuxtLink>
-      <!-- Account icon: add back once customer accounts exist (it linked nowhere). -->
       <NuxtLink to="/cart" :class="iconBtn">
         <IconBag />
         <span class="sr-only">Cart, {{ count }} items</span>

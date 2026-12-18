@@ -43,9 +43,29 @@ These are still open:
 ## 3. Connect the store (developer step)
 
 - [ ] **WooCommerce API keys:** in WordPress go to WooCommerce → Settings → Advanced → REST API → Add key, with Read/Write permission. Keep the Consumer key and Consumer secret private. Don't paste them in chat or commit them.
-- [ ] **WooCommerce provider:** build it in `server/commerce/` (not done yet).
+- [ ] **WooCommerce provider:** it is built. Switch it on with `COMMERCE_PROVIDER=woocommerce`.
 - [ ] **Vercel environment variables:** add `COMMERCE_PROVIDER=woocommerce` and the WooCommerce URL and keys.
 - [ ] **Payment and shipping:** set up Razorpay and Shiprocket plugins in WooCommerce, and order emails (WP Mail SMTP + DNS records for your email).
+
+## Accounts (login + My orders)
+
+Customers can log in with their email and see their orders. This stays hidden on the site until `NUXT_PUBLIC_SALES_OPEN=true`.
+
+- [ ] **1. Create an API user.** In WordPress go to Users → Add New. Username `storefront-api`, role **Shop Manager**. Then go to WooCommerce → Settings → Advanced → REST API → Add key. Choose that user, permission **Read/Write**. Copy the key and secret into your own `.env` file and into Vercel (`WOOCOMMERCE_CONSUMER_KEY`, `WOOCOMMERCE_CONSUMER_SECRET`). Never paste them in chat or the repo.
+- [ ] **Switch `COMMERCE_PROVIDER` to `woocommerce`** before (or together with) `NUXT_PUBLIC_SALES_OPEN=true`. Accounts refuse to run on sample data in production.
+- [ ] **2. Turn off WooCommerce's own welcome email.** Go to WooCommerce → Settings → Emails → "New account" and switch it off. Our site sends its own "Create your password" email.
+- [ ] **3. Add these in Vercel (Production).** Go to your project → Settings → Environment Variables:
+  - `COMMERCE_PROVIDER` = `woocommerce`
+  - `WOOCOMMERCE_CONSUMER_KEY` and `WOOCOMMERCE_CONSUMER_SECRET` (from step 1)
+  - `SMTP_HOST` = `smtp.hostinger.com`
+  - `SMTP_PORT` = `465`
+  - `SMTP_USER` = `shop@papermuseum.in`
+  - `SMTP_PASS` = the password of that mailbox
+  - `ACCOUNT_SECRET` = a long random string. Make one by running `openssl rand -base64 48` in Terminal. If you change it later, everyone is logged out.
+- [ ] **4. Check the email arrives.** On your computer, log in with a Gmail address. Confirm the "Create your password" email lands in the inbox, not spam. If it goes to spam, turn on DKIM in Hostinger hPanel → Emails → DNS settings.
+- [ ] **5. Abuse protection (must do before launch).** Anyone can make the shop send "create your password" emails to addresses that have no account, with no limit. In Vercel, add a Firewall rate-limit rule covering all of `/api/account/*`, including login, for example about 10 requests per minute per IP, if your plan allows it. If it doesn't, check Hostinger's daily sending limit for `shop@papermuseum.in` and watch it closely in the first weeks.
+- [ ] **6. Clean out test data.** Delete the test customers and test orders made while building (WooCommerce → Customers, and WooCommerce → Orders), so My orders starts clean.
+- [ ] **7. Privacy policy.** Approve the account paragraph and add it to the Privacy policy (`app/utils/policies.ts`).
 
 ## 4. Test before switching on
 

@@ -86,7 +86,7 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    // Server only. Which store backend to use: mock (sample data) or shopify.
+    // Server only. Which store backend to use: mock (sample data), woocommerce or shopify.
     // See server/commerce/factory.ts.
     commerceProvider: process.env.COMMERCE_PROVIDER ?? 'mock',
     // Shopify (used when commerceProvider is "shopify").
@@ -94,6 +94,20 @@ export default defineNuxtConfig({
     shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN ?? '',
     shopifyApiVersion: process.env.SHOPIFY_API_VERSION ?? '2026-10',
     shopifyWebhookSecret: process.env.SHOPIFY_WEBHOOK_SECRET ?? '',
+    // WooCommerce (used when commerceProvider is "woocommerce").
+    woocommerceUrl: process.env.WOOCOMMERCE_URL ?? 'https://admin.papermuseum.in',
+    // WooCommerce → Settings → Advanced → Webhooks: the secret set on the product webhooks.
+    woocommerceWebhookSecret: process.env.WOOCOMMERCE_WEBHOOK_SECRET ?? '',
+    // WooCommerce → Settings → Advanced → REST API key (Read/Write). Used for customer accounts and orders.
+    woocommerceConsumerKey: process.env.WOOCOMMERCE_CONSUMER_KEY ?? '',
+    woocommerceConsumerSecret: process.env.WOOCOMMERCE_CONSUMER_SECRET ?? '',
+    // Email for sign-in links (Hostinger mailbox). Server only.
+    smtpHost: process.env.SMTP_HOST ?? '',
+    smtpPort: Number(process.env.SMTP_PORT || 465),
+    smtpUser: process.env.SMTP_USER ?? '',
+    smtpPass: process.env.SMTP_PASS ?? '',
+    // Long random string that signs account links and sessions.
+    accountSecret: process.env.ACCOUNT_SECRET ?? '',
     public: {
       // Live address with https and no trailing slash, e.g. https://papermuseum.in
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? '',
