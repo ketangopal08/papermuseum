@@ -6,6 +6,7 @@ Nuxt 4 + Tailwind v4 storefront for **https://papermuseum.in**. It's an Indian s
 
 - **Never commit, merge, push or deploy without the owner's explicit OK.** `master` auto-deploys to the live site on Vercel.
 - **Ask before changing existing code.** Propose the change, wait for a yes, then make it. New files the owner asked for are fine.
+- **SEO is finished and live. Never change anything that affects SEO without the owner's explicit OK.** That includes titles, descriptions, canonicals, robots meta and `X-Robots-Tag`, `robots.txt`, the sitemap, redirects, URLs and slugs, structured data (JSON-LD), Open Graph tags, headings (`<h1>`), image alt text, page text Google indexes, `usePageSeo`/`useJsonLd`, `server/routes/sitemap.xml.ts`, `server/routes/robots.txt.ts`, `server/middleware/*` and `tests/seo.test.mjs`. Explain what would change and why, wait for a yes, then make it. If another task would touch any of these as a side effect, stop and ask first.
 - **Brand mark:** wherever a logo is needed, use `public/favicon.svg` (the PM emblem). Never use a typed "PM" or "Paper Museum" as a logo.
 - **No third-party images.** Only use photos and art the brand owns.
 
