@@ -12,7 +12,7 @@ export default defineNuxtConfig({
       // Page-specific title, description, canonical and social tags come from
       // usePageSeo() in each page (app/composables/useSeo.ts).
       meta: [
-        { name: 'theme-color', content: '#11603a' },
+        // theme-color (phone top bar) is set in app/layouts/default.vue: green on load, white after scrolling.
         { name: 'format-detection', content: 'telephone=no' },
         { property: 'og:site_name', content: 'Paper Museum' },
         { property: 'og:locale', content: 'en_IN' },
