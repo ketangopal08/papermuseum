@@ -28,6 +28,18 @@ useHead(() => ({
 
 <template>
   <div class="flex min-h-screen flex-col">
+    <!--
+      Safari on iOS 26 ignores theme-color and tints the notch from the background-color of a fixed
+      element at the top edge. This strip carries that colour and paints nothing (background-clip: text,
+      no text), so it covers nothing and taps pass through. :key replaces it on every change, because
+      Safari only re-reads a fresh element. At least 11px tall and full width, or Safari skips it.
+    -->
+    <div
+      :key="topColor"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-x-0 top-0 z-[2147483647] h-[max(11px,env(safe-area-inset-top))] bg-clip-text text-transparent"
+      :style="{ backgroundColor: topColor }"
+    />
     <div ref="banner">
       <div v-if="site.salesOpen" class="bg-[#0c4a2b] px-4 py-2.5 text-center text-xs font-medium tracking-wide text-white">
         New Year offer: use code <strong class="font-semibold tracking-widest">{{ site.promo.code }}</strong> to get the diary at ₹{{ site.promo.price }}<span class="opacity-70"> (was ₹{{ site.promo.was }})</span> · Free shipping on all orders
