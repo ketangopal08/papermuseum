@@ -15,7 +15,7 @@ const iconBtn = 'relative inline-flex h-10 w-10 items-center justify-center roun
 
 <template>
   <header class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-14 gap-y-2 md:gap-x-24 px-5 py-3 sm:px-8">
-    <SiteLogo />
+    <BrandLogo />
     <nav aria-label="Main" class="order-3 flex w-full gap-7 text-[13px] sm:order-none sm:w-auto">
       <NuxtLink
         v-for="l in links"

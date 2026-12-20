@@ -12,7 +12,7 @@ const bigLink = 'text-[15px] font-semibold text-ink transition hover:text-bottle
     <div class="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-8 gap-y-12 px-5 pt-16 pb-10 sm:px-8 lg:grid-cols-[1.1fr_0.9fr_1fr_0.9fr]">
       <!-- Brand (unchanged) -->
       <div class="col-span-2 flex flex-col gap-4 lg:col-span-1">
-        <SiteLogo size="lg" />
+        <BrandLogo size="lg" />
         <p class="font-hand text-[22px] leading-tight text-ink">Diaries for everyday rituals.</p>
         <div class="flex gap-1">
           <a :href="site.instagramUrl" target="_blank" rel="noreferrer" aria-label="Instagram" class="inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-black/5">
