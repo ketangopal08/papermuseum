@@ -2,6 +2,9 @@
 const site = useSite()
 
 // Phone top bar (notch area): banner green while the green strip is on screen, white once it scrolls away.
+// Android Chrome and older iPhones read the theme-color tag. Safari on iOS 26 ignores it and colours the
+// notch from the page's outer (html) background instead, so that follows the same rule. The body keeps its
+// cream background, so the visible page doesn't change; the html colour only shows in the notch and overscroll.
 const BANNER_GREEN = '#0c4a2b'
 const banner = ref<HTMLElement | null>(null)
 const bannerVisible = ref(true)
@@ -16,8 +19,10 @@ onMounted(() => {
 })
 onBeforeUnmount(() => observer?.disconnect())
 
+const topColor = computed(() => (bannerVisible.value ? BANNER_GREEN : '#ffffff'))
 useHead(() => ({
-  meta: [{ name: 'theme-color', content: bannerVisible.value ? BANNER_GREEN : '#ffffff' }],
+  htmlAttrs: { style: `background-color: ${topColor.value}` },
+  meta: [{ name: 'theme-color', content: topColor.value }],
 }))
 </script>
 
