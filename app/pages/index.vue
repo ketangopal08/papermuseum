@@ -40,18 +40,20 @@ const trust: { title: string; text: string; icon: string; to?: string }[] = [
 
 // "As Seen on Social": photo (or video) posts, each tied to a colour of the diary.
 // Add `video: '/videos/….mp4'` to a post to play a muted, looping clip instead of the photo.
-const socialPosts: { media: string; video?: string; alt: string; colour: number }[] = [
-  { media: '/images/habit-tracker.jpg', alt: 'A habit tracker page on a sunlit desk', colour: 1 },
-  { media: '/images/banner-tea-by-the-water.jpg', alt: 'Tea and a book on a table by the water', colour: 0 },
-  { media: '/images/diary-journal-in-hand.jpg', alt: 'A green cloth journal held in hand', colour: 0 },
-  { media: '/images/banner-journal-and-print.jpg', alt: 'An open handwritten journal beside a framed print', colour: 2 },
-  { media: '/images/hero-notebooks.jpg', alt: 'Two notebooks against a dark green backdrop', colour: 1 },
+// Add `reel: 'CODE'` (from instagram.com/reel/CODE/) to show Instagram's own player instead; no photo needed.
+// Add `embed: 'CODE'` (from instagram.com/p/CODE/) for a 4:5 image post, with `edges`: its top and bottom colours, which fill the space around it.
+const socialPosts: { media?: string; video?: string; reel?: string; embed?: string; edges?: [string, string]; alt: string; colour: number }[] = [
+  { reel: 'Dg7EmmNC4jH', alt: 'Instagram Reel from Paper Museum', colour: 0 },
+  { embed: 'Dg99i8HokYR', edges: ['#a85c2e', '#a85c2e'], alt: 'Paper Museum post: Less scrolling, more feeling, more intention, more rituals', colour: 1 },
+  { embed: 'DhF40E5Oiax', edges: ['#221e18', '#3b2f1c'], alt: 'Paper Museum post: Your hard-earned money deserves a plan', colour: 0 },
+  { embed: 'DhBDep2AuHT', edges: ['#f6eed9', '#f6eed9'], alt: 'Paper Museum post: Who we make products for', colour: 2 },
+  { embed: 'DgzMNWnNlyN', edges: ['#1d6844', '#095637'], alt: 'Paper Museum post: A little corner for things made with thought, purpose and meaning', colour: 0 },
 ]
 // Before launch, posts showing the diary itself are left out (it is revealed at launch).
 const productPhotos = ['/images/diary-journal-in-hand.jpg']
 const social = computed(() =>
   socialPosts
-    .filter((post) => site.salesOpen || !productPhotos.includes(post.media))
+    .filter((post) => site.salesOpen || !post.media || !productPhotos.includes(post.media))
     .map((post, i) => ({ ...post, key: i, variant: variants.value[post.colour % Math.max(1, variants.value.length)] ?? null })),
 )
 
@@ -303,7 +305,34 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
           :key="post.key"
           class="flex w-[72%] shrink-0 snap-start flex-col overflow-hidden rounded-box bg-white sm:w-[44%] md:w-[30%] lg:w-[23%]"
         >
-          <a :href="site.instagramUrl" target="_blank" rel="noreferrer" class="group relative block aspect-[9/14] overflow-hidden bg-paper" :aria-label="`${post.alt} — see it on Instagram`">
+          <!-- Zoomed so only the video fills the card: Instagram's 54px name bar, black sides and footer fall outside and are cropped -->
+          <div v-if="post.reel" class="relative aspect-[9/14] overflow-hidden bg-paper">
+            <iframe
+              :src="`https://www.instagram.com/reel/${post.reel}/embed/`"
+              :title="post.alt"
+              scrolling="no"
+              loading="lazy"
+              allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+              class="absolute top-[calc(-54px-7.86%)] -left-[22%] h-[calc(116%+120px)] w-[144%] max-w-none border-0"
+            />
+          </div>
+          <!-- Image post: the 4:5 window shows only the picture; Instagram's name bar and footer are cropped -->
+          <div
+            v-else-if="post.embed"
+            class="flex aspect-[9/14] items-center"
+            :style="post.edges && { background: `linear-gradient(${post.edges[0]} 50%, ${post.edges[1]} 50%)` }"
+          >
+            <div class="relative aspect-[4/5] w-full overflow-hidden">
+              <iframe
+                :src="`https://www.instagram.com/p/${post.embed}/embed/`"
+                :title="post.alt"
+                scrolling="no"
+                loading="lazy"
+                class="absolute -top-[54px] left-0 h-[calc(100%+200px)] w-full border-0"
+              />
+            </div>
+          </div>
+          <a v-else :href="site.instagramUrl" target="_blank" rel="noreferrer" class="group relative block aspect-[9/14] overflow-hidden bg-paper" :aria-label="`${post.alt} — see it on Instagram`">
             <video
               v-if="post.video"
               :src="post.video"
