@@ -4,11 +4,9 @@ import type { Product } from '#shared/types/shop'
 const site = useSite()
 
 usePageSeo({
-  title: `${site.name} — Stationery Journals & Money Diaries, India`,
+  title: `Thoughtful stationery products. Made in India | ${site.name}`,
   fullTitle: true,
-  description: site.salesOpen
-    ? `Indian stationery brand from Mumbai. Shop Rupee Ritual, our A5 money journal and budget diary for hisab-kitab on paper. Free shipping across ${site.deliveryState}.`
-    : 'Indian stationery brand from Mumbai, making journals and money diaries for hisab-kitab on paper. Rupee Ritual, our money diary, is coming soon.',
+  description: 'Discover Paper Museum, an Indian stationery studio making paper products to help you slow down and live more intentionally.',
   path: '/',
 })
 
@@ -16,7 +14,6 @@ const { data: product } = await useFetch<Product>(`/api/products/${site.featured
 
 const variants = computed(() => product.value?.variants ?? [])
 const productHref = computed(() => `/products/${product.value?.handle ?? site.featuredHandle}`)
-const countWord = computed(() => (['one', 'two', 'three', 'four', 'five'][variants.value.length - 1] ?? variants.value.length))
 
 const { add, busy } = useCart()
 
@@ -36,9 +33,8 @@ async function addToCart() {
   }
 }
 
-const trust = [
-  { title: 'Free shipping', text: 'On every order', icon: 'truck' },
-  { title: 'Easy returns', text: 'See refund policy', icon: 'return' },
+const trust: { title: string; text: string; icon: string; to?: string }[] = [
+  { title: 'Damaged on arrival?', text: 'See our exchange policy', icon: 'return', to: '/policies/exchange' },
   { title: 'Secure payments', text: 'UPI, cards, net banking', icon: 'shield' },
 ]
 
@@ -91,10 +87,11 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
         <div class="relative flex flex-col gap-7">
           <div class="eyebrow">Exhibit No. {{ product?.exhibitNumber ?? '01' }} — {{ product?.title ?? 'Rupee Ritual' }}</div>
           <h1 class="max-w-[720px] text-[clamp(48px,5.6vw,84px)] leading-[1.05] font-semibold tracking-[-0.02em]">
-            Diaries for <em class="font-hand text-[1.2em] leading-[0.8] font-semibold not-italic text-cream">everyday</em> rituals
+            A little more <em class="mr-[0.08em] font-hand text-[1.2em] leading-[0.8] font-semibold not-italic text-cream">thought</em>, on paper
           </h1>
           <p class="max-w-[480px] text-base text-mint">
-            <template v-if="site.salesOpen">Rupee Ritual is our money diary, in {{ countWord }} colours.</template><template v-else>Rupee Ritual, our money diary, is coming soon.</template> A calm place to track what you earn, spend and save, made to be kept for years.
+            Some things deserve more than a quick glance at a screen. Our first release, Rupee Ritual, is an invitation to slow down, pay attention and build
+            a better relationship with your money.<template v-if="!site.salesOpen"> Coming soon.</template>
           </p>
           <div>
             <NuxtLink :to="productHref" class="inline-flex h-[52px] items-center gap-2 rounded-full bg-cream px-7 text-sm font-semibold text-bottle-dark">
@@ -190,16 +187,16 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
         </div>
         <p v-if="addError" role="alert" class="text-sm text-[#a3341f]">{{ addError }}</p>
 
-        <ul v-if="site.salesOpen" class="mt-2 grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-3">
+        <ul v-if="site.salesOpen" class="mt-2 grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-2">
           <li v-for="t in trust" :key="t.title" class="flex items-center gap-3">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
-              <template v-if="t.icon === 'truck'"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></template>
-              <template v-else-if="t.icon === 'return'"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5" /><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" /></template>
+              <template v-if="t.icon === 'return'"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5" /><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" /></template>
               <template v-else><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z" /><path d="M9 12l2 2 4-4" /></template>
             </svg>
             <div class="leading-tight">
               <div class="text-xs font-medium">{{ t.title }}</div>
-              <div class="text-[11px] text-muted">{{ t.text }}</div>
+              <NuxtLink v-if="t.to" :to="t.to" class="text-[11px] text-muted underline underline-offset-2 hover:text-ink">{{ t.text }}</NuxtLink>
+              <div v-else class="text-[11px] text-muted">{{ t.text }}</div>
             </div>
           </li>
         </ul>
@@ -266,6 +263,31 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
       </div>
     </section>
 
+    <!-- About the brand: tells people (and search engines) what Paper Museum makes -->
+    <section aria-labelledby="about-brand" class="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 px-5 pt-24 sm:px-8 md:grid-cols-[1fr_1.2fr] md:gap-14">
+      <div>
+        <div class="eyebrow text-muted">About Paper Museum</div>
+        <h2 id="about-brand" class="mt-3 text-[clamp(28px,3.2vw,36px)] leading-tight font-semibold">
+          Stationery, <em class="font-normal">made to be kept</em>
+        </h2>
+      </div>
+      <div class="flex flex-col gap-4 text-[15px] leading-relaxed text-body">
+        <p>
+          Somewhere along the way, we’ve started doing almost everything digitally, including things that deserve a little more of our attention. A screen
+          can hold almost anything about your life. It can’t make you sit with it the way a pen does—your hand remembers what your eyes just scroll past.
+        </p>
+        <p>
+          Paper Museum is a small Indian stationery studio built on one simple belief: slowing down with a pen changes how you see your own life.
+        </p>
+        <p>
+          We started with a memory, not a business plan. We don’t believe in making things just for the sake of making them. We create paper goods that
+          serve a purpose, solve everyday headaches, and find a place in your routine. Things you reach for not because you have to, but because they make
+          life a little more intentional.
+        </p>
+        <NuxtLink to="/about" class="w-fit text-[13px] font-medium text-ink underline underline-offset-2">Read our story</NuxtLink>
+      </div>
+    </section>
+
     <!-- As seen on social -->
     <section class="mt-24 bg-[#efece6] py-16">
       <div class="mx-auto mb-10 flex max-w-[1280px] items-end justify-between gap-4 px-5 sm:px-8">
@@ -312,37 +334,14 @@ onBeforeUnmount(() => window.removeEventListener('resize', updateRail))
       </div>
     </section>
 
-    <!-- About the brand: tells people (and search engines) what Paper Museum makes -->
-    <section aria-labelledby="about-brand" class="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 px-5 pt-24 sm:px-8 md:grid-cols-[1fr_1.2fr] md:gap-14">
-      <div>
-        <div class="eyebrow text-muted">About Paper Museum</div>
-        <h2 id="about-brand" class="mt-3 text-[clamp(28px,3.2vw,36px)] leading-tight font-semibold">
-          Stationery, <em class="font-normal">made to be kept</em>
-        </h2>
-      </div>
-      <div class="flex flex-col gap-4 text-[15px] leading-relaxed text-body">
-        <p>
-          Paper Museum is an Indian stationery brand. We make journals, diaries and planners the way a museum looks after its objects: slowly, with care,
-          and made to last well beyond the year printed on them. Every piece carries its own exhibit number.
-        </p>
-        <p>
-          Our first exhibit is
-          <NuxtLink :to="productHref" class="text-ink underline underline-offset-2">Rupee Ritual</NuxtLink>, a money diary and budget journal for tracking
-          what you earn, spend and save, one month at a time. No apps, no notifications, just pen and paper.
-        </p>
-        <NuxtLink to="/about" class="w-fit text-[13px] font-medium text-ink underline underline-offset-2">Read our story</NuxtLink>
-      </div>
-    </section>
-
     <!-- Banner -->
     <section class="mx-auto max-w-[1280px] px-5 pt-24 sm:px-8">
       <div class="banner relative overflow-hidden rounded-box px-8 py-14 text-ink md:px-14 md:py-20">
         <div class="relative flex flex-col items-start gap-5">
-          <div class="font-hand text-[26px] leading-none text-muted">Start small…</div>
           <h2 class="text-[clamp(36px,4.4vw,54px)] leading-[1.08] font-semibold">
-            Begin Your First<br />Money Ritual
+            Start with a<br />little hisaab
           </h2>
-          <p class="max-w-[400px] text-[15px] text-body">One diary, one month, one honest look at your money.</p>
+          <p class="max-w-[400px] text-[15px] text-body">Less guessing. More knowing.<template v-if="!site.salesOpen"><br />A new ritual is on its way.</template></p>
           <NuxtLink
             :to="productHref"
             class="mt-2 inline-flex h-11 items-center gap-2.5 rounded-full bg-ink px-6 text-[13px] font-medium text-white transition hover:bg-black"

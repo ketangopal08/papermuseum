@@ -38,7 +38,7 @@ These are still open:
 - [ ] **Specs:** size, pages, paper GSM, binding. The current values are A5, 110–112, 100 gsm, Hardbound.
 - [ ] **"What's inside" list:** check the wording in `app/pages/products/[handle].vue` (written from your brief).
 - [ ] **Launch offer.** The top banner currently shows code `NEWYEAR27` for ₹699 (was ₹899), as sample data. Change it in `useSite.ts` → `promo`, or remove it.
-- [ ] **Shipping area.** Free shipping is promised in **Maharashtra only** (home description + Google product data). To ship across India later: change `deliveryState` / `NUXT_PUBLIC_DELIVERY_STATE`, set `deliveryRegionCode` to `''` in `useSite.ts`, and update the footer/product "Delivering within Maharashtra" line. Then update the Maharashtra test in `tests/seo.test.mjs`.
+- [ ] **Shipping area.** The site says **Pan India** (footer, product page delivery check, cart). Set WooCommerce shipping zones to match, with the shipping fee shown at checkout. In Vercel, leave `NUXT_PUBLIC_DELIVERY_STATE` and `NUXT_PUBLIC_DELIVERY_PIN_PREFIXES` empty. Free shipping is not promised anywhere, and shipping cost is not in the Google product data.
 
 ## 3. Connect the store (developer step)
 

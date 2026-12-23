@@ -6,7 +6,7 @@
 | --- | --- |
 | Title, description, canonical URL, Open Graph and Twitter tags for every page | `usePageSeo()` in `app/composables/useSeo.ts`, called at the top of each page |
 | Brand details for Google (Organization and WebSite structured data, including "PaperMuseum" and other spellings, Instagram and YouTube) | `app/app.vue`, using names and links from `app/composables/useSite.ts` |
-| Product structured data (price, stock, free delivery, returns) and breadcrumbs | `app/pages/products/[handle].vue` |
+| Product structured data (price, stock, returns) and breadcrumbs | `app/pages/products/[handle].vue` |
 | `/sitemap.xml`: pages with a "last updated" date, plus products from the store backend once sales are open | `server/routes/sitemap.xml.ts` |
 | `/robots.txt` (cart, wishlist and API are kept out of search) | `server/routes/robots.txt.ts` |
 | One address per page: `/about/` redirects (301) to `/about` | `server/middleware/trailing-slash.ts` |

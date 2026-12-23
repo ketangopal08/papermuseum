@@ -11,7 +11,7 @@ export const MOCK_PRODUCTS: Product[] = [
     handle: 'rupee-ritual',
     title: 'Rupee Ritual',
     description:
-      'A calm, beautifully made diary for your money. Track what you earn, spend and save, one month at a time, and keep it for years.',
+      'Money comes in, money goes out. Something we’ve been thinking about, and something we’ve put on paper. Rupee Ritual is our little attempt to bring that awareness back, one page at a time.',
     exhibitNumber: '01',
     tagline: 'Money diary',
     seo: { title: null, description: null },

@@ -39,35 +39,14 @@ usePageSeo({
   noindex: !site.salesOpen,
 })
 
-// Product details for Google Shopping-style results (price, stock, free delivery).
+// Product details for Google Shopping-style results (price and stock). Shipping cost is left out: it is shown at checkout.
 const abs = useAbsoluteUrl()
 const filled = (v: string) => Boolean(v) && !v.startsWith('[')
 useJsonLd('product', () => {
   const p = product.value
   if (!p || !site.salesOpen) return null
   const url = abs(`/products/${p.handle}`)
-  const range = site.deliveryDays.match(/(\d+)\D+(\d+)/)
-  const dispatch = Number(site.dispatchDays)
   const returnDays = Number(site.returnDays)
-  const shipping = {
-    '@type': 'OfferShippingDetails',
-    shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'INR' },
-    // Free shipping only where we deliver: Maharashtra for now (see useSite).
-    shippingDestination: {
-      '@type': 'DefinedRegion',
-      addressCountry: 'IN',
-      ...(site.deliveryRegionCode ? { addressRegion: site.deliveryRegionCode } : {}),
-    },
-    ...(range && filled(site.dispatchDays)
-      ? {
-          deliveryTime: {
-            '@type': 'ShippingDeliveryTime',
-            handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: dispatch, unitCode: 'DAY' },
-            transitTime: { '@type': 'QuantitativeValue', minValue: Number(range[1]), maxValue: Number(range[2]), unitCode: 'DAY' },
-          },
-        }
-      : {}),
-  }
   const returns = filled(site.returnDays)
     ? {
         '@type': 'MerchantReturnPolicy',
@@ -103,7 +82,6 @@ useJsonLd('product', () => {
         availability: v.availableForSale ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         itemCondition: 'https://schema.org/NewCondition',
         seller: { '@id': `${site.url}/#organization` },
-        shippingDetails: shipping,
         ...(returns ? { hasMerchantReturnPolicy: returns } : {}),
       })),
   }
@@ -140,21 +118,24 @@ const specs = computed(() => {
   ]
 })
 
-const policies = getPolicies(site)
+// Short version of the policies. Keep in step with app/utils/policies.ts.
 const policyCards = [
-  { title: 'Shipping', items: policies[0]!.summary, to: '/policies/shipping' },
-  { title: 'Returns & refunds', items: policies[1]!.summary, to: '/policies/refund' },
+  {
+    title: 'Shipping',
+    items: ['Dispatched within 1–3 working days.', 'Delivery usually takes 2–5 working days.'],
+    to: '/policies/shipping',
+  },
+  {
+    title: 'Exchanges',
+    items: ['For damaged or defective items.', 'Report within 48 hours with an unboxing video.'],
+    to: '/policies/exchange',
+  },
   {
     title: 'Cancellation',
-    items: [
-      'Cancel any time before your order is dispatched for a full refund.',
-      'Once shipped, orders can’t be cancelled, but can be returned.',
-    ],
+    items: ['Orders can’t be cancelled or changed once placed.'],
     to: '/policies/refund',
   },
 ]
-// Policy cards show only once their text is final (no [X] placeholders left).
-const policiesReady = computed(() => !policyCards.some((c) => c.items.some((i) => /\[[A-Z]/.test(i))))
 
 function scrollToTop() {
   nextTick(() => window.scrollTo({ top: 0, behavior: 'smooth' }))
@@ -221,8 +202,8 @@ const colourList = computed(() => product.value!.variants.map((v) => v.colour.to
       </dl>
     </section>
 
-    <!-- Policies (hidden while the text still has placeholders to fill in) -->
-    <section v-if="policiesReady" class="mx-auto max-w-[1280px] px-5 pt-24 sm:px-8">
+    <!-- Policies: shown once sales are open -->
+    <section v-if="site.salesOpen" class="mx-auto max-w-[1280px] px-5 pt-24 sm:px-8">
       <div class="eyebrow mb-4 text-muted">Policies</div>
       <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
         <div v-for="c in policyCards" :key="c.title" class="flex flex-col gap-2.5 rounded-box border border-line p-7">

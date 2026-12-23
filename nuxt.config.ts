@@ -115,7 +115,7 @@ export default defineNuxtConfig({
       // "Coming soon" with no price, and product pages stay out of Google.
       salesOpen: process.env.NUXT_PUBLIC_SALES_OPEN === 'true',
       featuredHandle: process.env.NUXT_PUBLIC_FEATURED_HANDLE ?? 'rupee-ritual',
-      deliveryState: process.env.NUXT_PUBLIC_DELIVERY_STATE ?? 'Maharashtra',
+      deliveryState: process.env.NUXT_PUBLIC_DELIVERY_STATE ?? 'India',
       deliveryPinPrefixes: process.env.NUXT_PUBLIC_DELIVERY_PIN_PREFIXES ?? '',
     },
   },

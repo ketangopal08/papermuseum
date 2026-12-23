@@ -56,19 +56,19 @@ const qtyBtn = 'h-[42px] w-11 text-[17px] disabled:opacity-40'
 
       <aside class="flex flex-[1_1_300px] flex-col gap-3.5 rounded-box bg-soft p-7">
         <div class="flex justify-between text-sm"><span class="text-muted">Subtotal</span><span>{{ formatMoney(cart?.subtotal) }}</span></div>
-        <div class="flex justify-between text-sm"><span class="text-muted">Shipping</span><span>Free</span></div>
+        <div class="flex justify-between text-sm"><span class="text-muted">Shipping</span><span>Shown at checkout</span></div>
         <div class="flex items-baseline justify-between border-t border-[#e4e1d9] pt-3.5">
           <span class="font-semibold">Estimated total</span>
           <span class="text-[26px] font-bold">{{ formatMoney(cart?.subtotal) }}</span>
         </div>
-        <div class="rounded-md bg-white px-3 py-2.5 text-xs text-muted">Free shipping on all orders. New Year offer: enter code {{ site.promo.code }} at checkout.</div>
+        <div class="rounded-md bg-white px-3 py-2.5 text-xs text-muted">New Year offer: enter code {{ site.promo.code }} at checkout.</div>
         <p v-if="preview" role="status" class="rounded-md border border-dashed border-[#b8b3a8] px-3 py-2.5 text-xs text-body">
           Preview mode: checkout opens once a store is connected (see README).
         </p>
         <button class="inline-flex h-[52px] w-full items-center justify-center rounded-full bg-ink px-7 text-sm font-medium text-white" :disabled="busy" @click="checkout">
           Checkout
         </button>
-        <div class="text-center text-xs text-muted">Delivering within {{ site.deliveryState }} · UPI, cards &amp; net banking</div>
+        <div class="text-center text-xs text-muted">Delivering Pan India · UPI, cards &amp; net banking</div>
       </aside>
     </div>
   </section>

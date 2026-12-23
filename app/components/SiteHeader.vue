@@ -8,6 +8,7 @@ const links = computed(() => [
   { label: 'Home', to: '/', icon: ['M4 11l8-7 8 7', 'M6 9.5V20h12V9.5', 'M10 20v-5h4v5'] },
   { label: 'Shop', to: `/products/${site.featuredHandle}`, icon: ['M5 8h14l-1.2 12H6.2L5 8z', 'M9 8V6a3 3 0 0 1 6 0v2'] },
   { label: 'About', to: '/about', icon: ['M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5V5.5z', 'M12 6v13.5'] },
+  { label: 'Corporate & Bulk', to: '/bulk-orders', icon: ['M4 8l8-4 8 4v8l-8 4-8-4V8z', 'M4 8l8 4 8-4', 'M12 12v8'] },
   { label: 'Contact', to: '/contact', icon: ['M3.5 6.5h17v11h-17z', 'M4 7l8 6 8-6'] },
 ])
 
@@ -31,9 +32,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-14 gap-y-2 md:gap-x-24 px-5 py-3 sm:px-8">
+  <header class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-14 gap-y-2 px-5 sm:gap-x-6 md:gap-x-10 lg:gap-x-24 py-3 sm:px-8">
     <BrandLogo />
-    <nav aria-label="Main" class="hidden gap-7 text-[13px] sm:flex">
+    <nav aria-label="Main" class="hidden gap-3 text-[13px] whitespace-nowrap sm:flex md:gap-7">
       <NuxtLink
         v-for="l in links"
         :key="l.label"
@@ -125,7 +126,7 @@ onBeforeUnmount(() => {
             </NuxtLink>
           </nav>
           <p class="menu-link mt-auto px-6 pb-8 font-hand text-[20px] text-ink" :style="{ animationDelay: '380ms' }">
-            Diaries for everyday rituals.
+            Stationery for everyday rituals.
           </p>
         </aside>
       </Transition>

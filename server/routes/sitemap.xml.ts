@@ -1,15 +1,20 @@
 // /sitemap.xml: every public page, with products read from the store backend so new
 // products are listed automatically (refreshed with the product cache).
-// Pages worth finding in Google. Contact and policy pages are still crawled
-// through the footer links, but are not listed here: they hold little search
-// value and stay noindex while their text has [PLACEHOLDERS].
+// Every page Google may index. Contact and Terms are left out: they stay noindex
+// while their details have [PLACEHOLDERS]. Add them here once those are filled in.
 //
 // lastmod tells Google when a page's text last changed. Update the date when you
 // change a page's words or photos (not for small layout tweaks), or Google learns
 // to ignore it. Format: YYYY-MM-DD.
 const STATIC_PAGES: { path: string; lastmod: string }[] = [
-  { path: '/', lastmod: '2026-12-15' },
-  { path: '/about', lastmod: '2026-12-15' },
+  { path: '/', lastmod: '2026-12-23' },
+  { path: '/about', lastmod: '2026-12-23' },
+  { path: '/bulk-orders', lastmod: '2026-12-23' },
+  { path: '/policies/shipping', lastmod: '2026-12-23' },
+  { path: '/policies/refund', lastmod: '2026-12-23' },
+  { path: '/policies/exchange', lastmod: '2026-12-23' },
+  { path: '/policies/payment', lastmod: '2026-12-23' },
+  { path: '/policies/privacy', lastmod: '2026-12-23' },
 ]
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')

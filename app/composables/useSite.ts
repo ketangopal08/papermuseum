@@ -10,13 +10,13 @@ export function useSite() {
     url: String(pub.siteUrl || 'https://papermuseum.in').replace(/\/+$/, ''),
     /** Other ways people type the brand, so search engines treat them as the same name. */
     alternateNames: ['PaperMuseum', 'Paper Museum India', 'papermuseum.in'],
-    tagline: 'Journals, diaries and stationery made to be kept',
+    tagline: 'Thoughtful stationery, made in India',
     /** False until launch: no prices, no cart, product pages not indexed. */
     salesOpen: Boolean(pub.salesOpen),
-    deliveryState: pub.deliveryState || 'Maharashtra',
+    deliveryState: pub.deliveryState || 'India',
     /** Google's code for the delivery state (ISO 3166-2, without "IN-"). Set to '' to deliver across all of India. */
-    deliveryRegionCode: 'MH',
-    /** First digits of the pincodes you deliver to. */
+    deliveryRegionCode: '',
+    /** First digits of the pincodes you deliver to. Leave empty to accept every pincode in India. */
     pinPrefixes: String(pub.deliveryPinPrefixes || '')
       .split(',')
       .map((s) => s.trim())
@@ -31,7 +31,7 @@ export function useSite() {
     city: 'Mumbai',
     // Registered address: fill in once it's final. While it's a [PLACEHOLDER] it's hidden everywhere.
     address: '[ADDRESS]',
-    email: '[EMAIL]',
+    email: 'contact@papermuseum.in',
     phone: '[PHONE]',
     instagram: 'papermuseum.in',
     instagramUrl: 'https://www.instagram.com/papermuseum.in/',

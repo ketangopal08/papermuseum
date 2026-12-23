@@ -5,7 +5,7 @@ const site = useSite()
 const abs = useAbsoluteUrl()
 
 useHead({
-  titleTemplate: (title) => (title ? `${title} | ${site.name}` : `${site.name} — Stationery Journals & Money Diaries, India`),
+  titleTemplate: (title) => (title ? `${title} | ${site.name}` : `Thoughtful stationery products. Made in India | ${site.name}`),
 })
 
 // Who we are, for Google's knowledge panel and the site name shown in results.
@@ -20,7 +20,7 @@ useJsonLd('organization', {
   url: `${site.url}/`,
   logo: { '@type': 'ImageObject', url: abs('/logo-512.png'), width: 512, height: 512 },
   image: abs(DEFAULT_SOCIAL_IMAGE),
-  description: `${site.name} is an Indian stationery brand making journals, diaries and planners made to be kept.`,
+  description: `${site.name} is an Indian stationery studio making thoughtful paper products.`,
   sameAs: [site.instagramUrl, site.youtubeUrl].filter(filled),
   ...(filled(site.email) ? { email: site.email } : {}),
   ...(filled(site.email) || filled(site.phone)

@@ -15,11 +15,11 @@ function check() {
   if (!/^[1-9][0-9]{5}$/.test(pin.value)) {
     result.value = { ok: false, text: 'Please enter a valid 6-digit pincode.' }
   } else if (site.pinPrefixes.length === 0) {
-    result.value = { ok: true, text: `We deliver within ${site.deliveryState}. Your pincode will be confirmed at checkout.` }
+    result.value = { ok: true, text: 'We deliver Pan India. Your pincode will be confirmed at checkout.' }
   } else if (site.pinPrefixes.some((p) => pin.value.startsWith(p))) {
     result.value = { ok: true, text: `Yes, we deliver to ${pin.value}.${dispatchKnown ? ` Dispatched in ${site.dispatchDays} working days.` : ''}` }
   } else {
-    result.value = { ok: false, text: `Sorry, we only deliver within ${site.deliveryState} for now.` }
+    result.value = { ok: false, text: `Sorry, we don’t deliver to ${pin.value} yet.` }
   }
 }
 </script>
@@ -40,7 +40,7 @@ function check() {
       <button type="submit" class="h-11 rounded-md bg-ink px-[18px] text-white">Check</button>
     </div>
     <p aria-live="polite" class="text-xs" :class="result ? (result.ok ? 'text-bottle' : 'text-[#a3341f]') : 'text-muted'">
-      {{ result?.text ?? `Delivering within ${site.deliveryState} for now${dispatchKnown ? ` · Dispatched in ${site.dispatchDays} days` : ''}` }}
+      {{ result?.text ?? `Delivering Pan India${dispatchKnown ? ` · Dispatched in ${site.dispatchDays} days` : ''}` }}
     </p>
   </form>
 </template>
